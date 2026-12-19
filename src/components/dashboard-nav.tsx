@@ -11,10 +11,12 @@ const links = [
 
 export function DashboardNav() {
   const pathname = usePathname();
+
   return (
     <nav className="flex items-center gap-2">
       {links.map(({ href, label }) => {
         const active = href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+
         return (
           <Link
             key={href}

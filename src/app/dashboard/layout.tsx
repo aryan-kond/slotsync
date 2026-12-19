@@ -11,12 +11,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <Link href="/dashboard" className="text-primary text-2xl font-bold">
             SlotSync
           </Link>
-          <DashboardNav />
+
+          <Suspense fallback={<div className="h-9" />}>
+            <DashboardNav />
+          </Suspense>
+
           <Suspense fallback={<div className="bg-muted size-10 rounded-full" />}>
             <UserMenu />
           </Suspense>
         </div>
       </header>
+
       <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
     </div>
   );
