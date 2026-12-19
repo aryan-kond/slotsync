@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { googleCalendarUrl } from "@/lib/calendar";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +21,12 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
 
   const tz = booking.guestTimezone;
   const cancelled = booking.status === "CANCELLED";
+  const googleUrl = googleCalendarUrl({
+    title: `${booking.eventType.title} with ${booking.host.name ?? booking.host.username}`,
+    start: booking.startTime,
+    end: booking.endTime,
+    details: booking.notes ? `Notes: ${booking.notes}` : "Booked via SlotSync",
+  });
 
   return (
     <Card className="w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center shadow-sm">
@@ -44,6 +52,21 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
         </p>
         <p className="text-muted-foreground">{tz.replace(/_/g, " ")}</p>
       </div>
+      {!cancelled && (
+        <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
+          <a href={`/booking/${booking.id}/ics`} download className={buttonVariants()}>
+            Add to calendar (.ics)
+          </a>
+          <a
+            href={googleUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Google Calendar
+          </a>
+        </div>
+      )}
     </Card>
   );
 }
