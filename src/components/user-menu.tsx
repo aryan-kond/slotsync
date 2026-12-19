@@ -8,7 +8,7 @@ export async function UserMenu() {
 
   return (
     <div className="flex items-center gap-3">
-      <Avatar className="size-10">
+      <Avatar className="size-12">
         <AvatarImage src={user?.image ?? undefined} alt={user?.name ?? "You"} />
         <AvatarFallback>{user?.name?.[0]?.toUpperCase() ?? "U"}</AvatarFallback>
       </Avatar>
