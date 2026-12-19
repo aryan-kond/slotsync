@@ -2,21 +2,10 @@ import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { computeSlots } from "@/lib/slots";
 
-export async function getBookingPageData(username: string, slug: string) {
-  await connection(); // always render fresh, never cache availability
-
-  const host = await prisma.user.findUnique({
-    where: { username },
-    select: { id: true, name: true, image: true, timezone: true },
-  });
-  if (!host) return null;
-
-  const eventType = await prisma.eventType.findFirst({
-    where: { userId: host.id, slug, active: true },
-    select: { id: true, title: true, description: true, duration: true, bufferMinutes: true },
-  });
-  if (!eventType) return null;
-
+export async function getOpenSlots(
+  host: { id: string; timezone: string },
+  eventType: { duration: number; bufferMinutes: number },
+) {
   const now = new Date();
   const [windows, bookings] = await Promise.all([
     prisma.availability.findMany({ where: { userId: host.id } }),
@@ -36,7 +25,7 @@ export async function getBookingPageData(username: string, slug: string) {
     end: new Date(b.endTime.getTime() + b.eventType.bufferMinutes * 60_000),
   }));
 
-  const slots = computeSlots({
+  return computeSlots({
     hostTimezone: host.timezone,
     windows,
     duration: eventType.duration,
@@ -44,6 +33,23 @@ export async function getBookingPageData(username: string, slug: string) {
     busy,
     now,
   });
+}
 
+export async function getBookingPageData(username: string, slug: string) {
+  await connection(); // always render fresh, never cache availability
+
+  const host = await prisma.user.findUnique({
+    where: { username },
+    select: { id: true, name: true, image: true, timezone: true },
+  });
+  if (!host) return null;
+
+  const eventType = await prisma.eventType.findFirst({
+    where: { userId: host.id, slug, active: true },
+    select: { id: true, title: true, description: true, duration: true, bufferMinutes: true },
+  });
+  if (!eventType) return null;
+
+  const slots = await getOpenSlots(host, eventType);
   return { host, eventType, slots };
 }

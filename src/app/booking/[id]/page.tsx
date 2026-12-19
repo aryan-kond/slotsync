@@ -1,0 +1,62 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { formatInTimeZone } from "date-fns-tz";
+import { Check } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { prisma } from "@/lib/prisma";
+
+async function Details({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const booking = await prisma.booking.findUnique({
+    where: { id },
+    include: {
+      eventType: { select: { title: true, duration: true } },
+      host: { select: { name: true, username: true } },
+    },
+  });
+  if (!booking) notFound();
+
+  const tz = booking.guestTimezone;
+  const cancelled = booking.status === "CANCELLED";
+
+  return (
+    <Card className="w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center shadow-sm">
+      <div className="bg-primary/10 text-primary grid size-16 place-items-center rounded-full">
+        <Check className="size-8" />
+      </div>
+      <div>
+        <h1 className="text-3xl font-bold">{cancelled ? "Booking cancelled" : "You're booked!"}</h1>
+        <p className="text-muted-foreground mt-2">
+          {cancelled
+            ? "This meeting was cancelled."
+            : `You're scheduled with ${booking.host.name ?? booking.host.username}.`}
+        </p>
+      </div>
+      <div className="w-full space-y-2 rounded-2xl border p-6 text-left">
+        <p className="text-xl font-semibold">{booking.eventType.title}</p>
+        <p className="text-muted-foreground">
+          {formatInTimeZone(booking.startTime, tz, "EEEE, MMMM d, yyyy")}
+        </p>
+        <p className="text-primary font-semibold">
+          {formatInTimeZone(booking.startTime, tz, "h:mmaaa")} –{" "}
+          {formatInTimeZone(booking.endTime, tz, "h:mmaaa")}
+        </p>
+        <p className="text-muted-foreground">{tz.replace(/_/g, " ")}</p>
+      </div>
+    </Card>
+  );
+}
+
+export default function BookingConfirmationPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <div className="bg-muted/30 flex min-h-screen flex-col items-center justify-center px-6 py-12">
+      <Suspense fallback={<div className="h-96" />}>
+        <Details params={params} />
+      </Suspense>
+      <Link href="/" className="text-muted-foreground mt-8">
+        Powered by <span className="text-primary font-bold">SlotSync</span>
+      </Link>
+    </div>
+  );
+}

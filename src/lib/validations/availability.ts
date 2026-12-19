@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM format");
 
-function isValidTimezone(tz: string) {
+export function isValidTimezone(tz: string) {
   try {
     new Intl.DateTimeFormat("en", { timeZone: tz });
     return true;
