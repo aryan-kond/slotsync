@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const links = [{ href: "/dashboard", label: "Event types" }];
+const links = [
+  { href: "/dashboard", label: "Event types" },
+  { href: "/dashboard/availability", label: "Availability" },
+];
 
 export function DashboardNav() {
   const pathname = usePathname();
