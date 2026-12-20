@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Field, prefixInputClass, prefixWrapperClass } from "@/components/ui/field";
 import { updateUsername } from "@/app/dashboard/settings/actions";
 
 export function UsernameForm({ initial, host }: { initial: string; host: string }) {
@@ -19,11 +20,12 @@ export function UsernameForm({ initial, host }: { initial: string; host: string 
 
   return (
     <Card className="gap-6 rounded-3xl p-8 shadow-sm">
-      <div className="space-y-2">
-        <label htmlFor="username" className="text-base font-semibold">
-          Booking link
-        </label>
-        <div className="bg-background focus-within:ring-ring/50 flex items-center rounded-full border pl-5 focus-within:ring-[3px]">
+      <Field
+        label="Booking link"
+        htmlFor="username"
+        hint="Changing this breaks links you've already shared."
+      >
+        <div className={prefixWrapperClass}>
           <span className="text-muted-foreground">{host}/</span>
           <input
             id="username"
@@ -32,15 +34,12 @@ export function UsernameForm({ initial, host }: { initial: string; host: string 
               setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""));
               setMessage(null);
             }}
-            className="h-12 w-full rounded-full bg-transparent pr-5 text-base outline-none"
+            className={prefixInputClass}
           />
         </div>
-        <p className="text-muted-foreground">
-          Changing this breaks any links you&apos;ve already shared.
-        </p>
-      </div>
+      </Field>
       <div className="flex items-center gap-4">
-        <Button size="lg" onClick={onSave} disabled={pending || username === initial}>
+        <Button onClick={onSave} disabled={pending || username === initial}>
           {pending ? "Saving..." : "Save"}
         </Button>
         {message && (

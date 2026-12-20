@@ -6,6 +6,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cancelBooking } from "@/app/dashboard/bookings/actions";
 import { cn } from "@/lib/utils";
+import { StatusBadge } from "@/components/status-badge";
 
 export type BookingCardData = {
   id: string;
@@ -44,16 +45,9 @@ export function BookingCard({ b }: { b: BookingCardData }) {
       <div className="space-y-1">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-xl font-semibold">{b.hostDate}</p>
-          {b.state === "cancelled" && (
-            <span className="bg-destructive/10 text-destructive rounded-full px-3 py-1 text-sm font-semibold">
-              Cancelled
-            </span>
-          )}
-          {b.state === "done" && (
-            <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-sm font-semibold">
-              Completed
-            </span>
-          )}
+          {b.state === "upcoming" && <StatusBadge tone="green">Confirmed</StatusBadge>}
+          {b.state === "cancelled" && <StatusBadge tone="red">Cancelled</StatusBadge>}
+          {b.state === "done" && <StatusBadge tone="slate">Completed</StatusBadge>}
         </div>
         <p className="text-primary font-semibold">{b.hostTime}</p>
         <p className="pt-2 text-lg">

@@ -40,7 +40,7 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
         )}
         {host.eventTypes.map((et) => (
           <Link key={et.id} href={`/${username}/${et.slug}`}>
-            <Card className="border-l-primary gap-2 rounded-3xl border-l-8 p-8 shadow-sm transition-shadow hover:shadow-md">
+            <Card className="border-l-primary card-lift gap-2 rounded-3xl border-l-8 p-8 shadow-sm">
               <h2 className="text-xl font-semibold">{et.title}</h2>
               <p className="text-muted-foreground flex items-center gap-2">
                 <Clock className="size-5" /> {et.duration} min

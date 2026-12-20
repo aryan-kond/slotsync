@@ -1,28 +1,19 @@
-import { auth, signOut } from "@/auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { LogOut } from "lucide-react";
+import { signOut } from "@/auth";
 import { Button } from "@/components/ui/button";
 
-export async function UserMenu() {
-  const session = await auth();
-  const user = session?.user;
-
+export function UserMenu() {
   return (
-    <div className="flex items-center gap-3">
-      <span className="hidden text-[15px] font-medium sm:block">{user?.name ?? "Account"}</span>
-      <Avatar className="size-10">
-        <AvatarImage src={user?.image ?? undefined} alt={user?.name ?? "You"} />
-        <AvatarFallback>{user?.name?.[0]?.toUpperCase() ?? "U"}</AvatarFallback>
-      </Avatar>
-      <form
-        action={async () => {
-          "use server";
-          await signOut({ redirectTo: "/" });
-        }}
-      >
-        <Button type="submit" variant="outline">
-          Log out
-        </Button>
-      </form>
-    </div>
+    <form
+      action={async () => {
+        "use server";
+        await signOut({ redirectTo: "/" });
+      }}
+    >
+      <Button type="submit" variant="outline" className="px-4 sm:px-5" aria-label="Log out">
+        <LogOut />
+        <span className="hidden sm:inline">Log out</span>
+      </Button>
+    </form>
   );
 }

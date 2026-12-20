@@ -129,3 +129,30 @@
     @apply font-sans;
   }
 }
+
+@utility card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 14px 34px -14px rgb(0 107 255 / 0.28),
+      0 4px 10px -4px rgb(11 53 88 / 0.08);
+  }
+}
+
+@layer base {
+  body {
+    background-color: #f6f9ff;
+    background-image:
+      radial-gradient(48rem 32rem at 100% -5%, rgb(0 107 255 / 0.1), transparent 60%),
+      radial-gradient(40rem 28rem at -5% 15%, rgb(143 109 253 / 0.1), transparent 60%),
+      radial-gradient(rgb(11 53 88 / 0.07) 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      22px 22px;
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+}

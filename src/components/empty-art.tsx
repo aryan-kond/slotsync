@@ -1,49 +1,78 @@
-export function EmptyIllustration({ className }: { className?: string }) {
+export function EmptyScene({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 240 180" fill="none" className={className} aria-hidden>
-      <circle cx="120" cy="92" r="78" fill="#EAF2FF" />
-      <circle cx="40" cy="62" r="6" fill="#FFD9A8" />
-      <circle cx="208" cy="40" r="4" fill="#C9F0E0" />
-      <circle cx="30" cy="130" r="3" fill="#C9F0E0" />
-      {/* calendar */}
+    <svg viewBox="0 0 360 230" fill="none" className={className} aria-hidden>
+      <ellipse cx="180" cy="120" rx="150" ry="100" fill="#EAF2FF" />
+      <circle cx="40" cy="48" r="6" fill="#FFD9A8" />
+      <circle cx="326" cy="36" r="4" fill="#C9F0E0" />
+      <circle cx="338" cy="172" r="5" fill="#E3D9FF" />
+
+      {/* person on the left */}
+      <path d="M14 230c0-34 22-52 48-52s48 18 48 52z" fill="#006BFF" />
+      <rect x="55" y="164" width="14" height="18" rx="6" fill="#F3C7A3" />
+      <circle cx="62" cy="146" r="22" fill="#F3C7A3" />
+      <path d="M39 144c-2-20 11-31 25-31 15 0 24 11 22 31-7-9-20-13-47 0z" fill="#0B3558" />
+
+      {/* person on the right */}
+      <path d="M250 230c0-34 22-52 48-52s48 18 48 52z" fill="#8F6DFD" />
+      <circle cx="298" cy="142" r="27" fill="#2B1B14" />
+      <rect x="291" y="164" width="14" height="18" rx="6" fill="#D9A27E" />
+      <circle cx="298" cy="146" r="21" fill="#D9A27E" />
+      <path d="M277 142c2-17 14-22 22-22 12 0 20 8 21 22-9-7-24-9-43 0z" fill="#2B1B14" />
+
+      {/* booking card */}
       <rect
-        x="62"
-        y="40"
-        width="116"
-        height="102"
-        rx="16"
+        x="112"
+        y="30"
+        width="136"
+        height="168"
+        rx="20"
         fill="#fff"
-        stroke="#D5E3FB"
+        stroke="#DCE8FB"
         strokeWidth="2"
       />
-      <rect x="62" y="40" width="116" height="28" rx="16" fill="#006BFF" />
-      <rect x="62" y="54" width="116" height="14" fill="#006BFF" />
-      <rect x="88" y="32" width="8" height="16" rx="4" fill="#0B3558" opacity=".85" />
-      <rect x="144" y="32" width="8" height="16" rx="4" fill="#0B3558" opacity=".85" />
-      {[0, 1, 2].flatMap((row) =>
-        [0, 1, 2, 3, 4].map((col) => {
-          const selected = row === 1 && col === 2;
-          const soft = (row === 0 && col === 3) || (row === 2 && col === 1);
-          return (
-            <circle
-              key={`${row}-${col}`}
-              cx={84 + col * 18}
-              cy={88 + row * 18}
-              r={selected ? 6 : 3.5}
-              fill={selected ? "#006BFF" : soft ? "#9CC3FF" : "#D5E3FB"}
-            />
-          );
-        }),
-      )}
-      {/* clock */}
-      <circle cx="170" cy="132" r="30" fill="#fff" stroke="#006BFF" strokeWidth="4" />
-      <path
-        d="M170 132V114M170 132l13 6"
-        stroke="#0B3558"
-        strokeWidth="3.5"
-        strokeLinecap="round"
+      <circle cx="134" cy="56" r="10" fill="#EAF2FF" />
+      <rect x="152" y="49" width="60" height="7" rx="3.5" fill="#0B3558" opacity=".8" />
+      <rect x="152" y="61" width="38" height="6" rx="3" fill="#CFE0FA" />
+      <rect
+        x="128"
+        y="88"
+        width="104"
+        height="26"
+        rx="13"
+        fill="#fff"
+        stroke="#006BFF"
+        strokeWidth="1.5"
       />
-      <circle cx="170" cy="132" r="3" fill="#0B3558" />
+      <rect x="128" y="122" width="104" height="26" rx="13" fill="#006BFF" />
+      <rect
+        x="128"
+        y="156"
+        width="104"
+        height="26"
+        rx="13"
+        fill="#fff"
+        stroke="#006BFF"
+        strokeWidth="1.5"
+      />
+      <g fontFamily="inherit" fontSize="12" fontWeight="600" textAnchor="middle">
+        <text x="180" y="105" fill="#006BFF">
+          10:00am
+        </text>
+        <text x="180" y="139" fill="#fff">
+          11:00am
+        </text>
+        <text x="180" y="173" fill="#006BFF">
+          1:00pm
+        </text>
+      </g>
+      <circle cx="244" cy="135" r="13" fill="#22C55E" stroke="#fff" strokeWidth="3" />
+      <path
+        d="M238 135l4 4 8-9"
+        stroke="#fff"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

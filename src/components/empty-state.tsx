@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Clock, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { EmptyIllustration, GoogleCalendarIcon } from "@/components/empty-art";
+import { EmptyScene, GoogleCalendarIcon } from "@/components/empty-art";
+import { StatusBadge } from "@/components/status-badge";
 import { EVENT_TEMPLATES } from "@/lib/event-templates";
 
 export function EmptyState() {
   return (
     <Card className="items-center gap-8 rounded-3xl border-2 border-dashed p-10 text-center shadow-none md:p-14">
-      <div className="relative w-60">
-        <EmptyIllustration className="w-full" />
-        <div className="absolute top-2 -right-3 grid size-14 place-items-center rounded-2xl bg-white shadow-md ring-1 ring-black/5">
+      <div className="relative w-full max-w-sm">
+        <EmptyScene className="w-full" />
+        <div className="absolute top-0 right-0 grid size-14 place-items-center rounded-2xl bg-white shadow-md ring-1 ring-black/5">
           <GoogleCalendarIcon className="size-8" />
         </div>
       </div>
@@ -34,15 +35,13 @@ export function EmptyState() {
             <Link
               key={key}
               href={`/dashboard/event-types/new?t=${key}`}
-              className="group hover:border-primary space-y-3 rounded-2xl border-2 p-5 transition-colors"
+              className="card-lift border-foreground/10 bg-background flex flex-col gap-3 rounded-2xl border-2 p-6"
             >
-              <span className="bg-primary/10 text-primary inline-block rounded-full px-3 py-1 text-sm font-medium">
+              <StatusBadge icon={<Clock className="size-3.5" />} className="self-start">
                 {t.duration} min
-              </span>
-              <div>
-                <p className="font-semibold">{t.name}</p>
-                <p className="text-muted-foreground text-sm">{t.blurb}</p>
-              </div>
+              </StatusBadge>
+              <p className="text-lg font-semibold">{t.name}</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">{t.description}</p>
             </Link>
           ))}
         </div>
