@@ -35,7 +35,6 @@ export function SignupForm() {
           autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Aryan Sharma"
           className={inputClass}
         />
       </Field>
@@ -47,7 +46,6 @@ export function SignupForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
           className={inputClass}
         />
       </Field>
@@ -61,7 +59,6 @@ export function SignupForm() {
           value={password}
           onChange={setPassword}
           autoComplete="new-password"
-          placeholder="Create a password"
         />
       </Field>
       <Field
@@ -74,10 +71,9 @@ export function SignupForm() {
           value={confirmPassword}
           onChange={setConfirmPassword}
           autoComplete="new-password"
-          placeholder="Repeat your password"
         />
       </Field>
-      {error && <p className="text-destructive pl-5 text-sm">{error}</p>}
+      {error && <p className="text-destructive pl-5 text-base">{error}</p>}
       <Button type="submit" className="w-full" disabled={pending}>
         {pending ? "Creating account..." : "Create account"}
       </Button>

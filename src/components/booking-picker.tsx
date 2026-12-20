@@ -138,7 +138,7 @@ export function BookingPicker({
           <AvatarImage src={hostImage ?? undefined} alt={hostName} />
           <AvatarFallback>{hostName[0]?.toUpperCase()}</AvatarFallback>
         </Avatar>
-        <p className="text-muted-foreground text-lg">{hostName}</p>
+        <p className="text-muted-foreground text-base">{hostName}</p>
         <h1 className="text-3xl leading-tight font-semibold">{title}</h1>
         <p className="text-muted-foreground flex items-center gap-2">
           <Clock className="size-5" /> {duration} min
@@ -151,7 +151,7 @@ export function BookingPicker({
         <h2 className="mb-6 text-xl font-semibold">Select a Date &amp; Time</h2>
 
         {!view ? (
-          <p className="text-muted-foreground py-16 text-center text-lg">
+          <p className="text-muted-foreground py-16 text-center text-base">
             No available times right now. Check back soon!
           </p>
         ) : (
@@ -188,7 +188,7 @@ export function BookingPicker({
               {WEEKDAYS.map((w) => (
                 <span
                   key={w}
-                  className="text-muted-foreground pb-2 text-xs font-semibold tracking-wide"
+                  className="text-muted-foreground pb-2 text-base font-semibold tracking-wide"
                 >
                   {w}
                 </span>
@@ -260,7 +260,11 @@ export function BookingPicker({
                     {label}
                   </div>
                   {error && <p className="text-destructive mt-4">{error}</p>}
-                  <Button className="flex-1" disabled={pending} onClick={() => confirm(iso)}>
+                  <Button
+                    className="min-w-0 flex-1"
+                    disabled={pending}
+                    onClick={() => confirm(iso)}
+                  >
                     {pending ? "Saving..." : "Confirm"}
                   </Button>
                 </div>

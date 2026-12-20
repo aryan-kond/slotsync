@@ -50,7 +50,7 @@ export function BookingCard({ b }: { b: BookingCardData }) {
           {b.state === "done" && <StatusBadge tone="slate">Completed</StatusBadge>}
         </div>
         <p className="text-primary font-semibold">{b.hostTime}</p>
-        <p className="pt-2 text-lg">
+        <p className="pt-2 text-base">
           {b.title} with <span className="font-semibold">{b.guestName}</span>
         </p>
         <p className="text-muted-foreground">{b.guestEmail}</p>
@@ -64,7 +64,7 @@ export function BookingCard({ b }: { b: BookingCardData }) {
         <div className="space-y-3">
           {confirming ? (
             <>
-              <p className="text-destructive text-sm">
+              <p className="text-destructive text-base">
                 Cancel this meeting? The slot opens up again.
               </p>
               <div className="flex gap-3">

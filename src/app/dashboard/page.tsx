@@ -18,9 +18,9 @@ function greeting(hour: number) {
 function Stat({ label, value, hint }: { label: string; value: string | number; hint: string }) {
   return (
     <Card className="gap-1 rounded-3xl p-6 shadow-sm">
-      <p className="text-muted-foreground text-sm font-medium">{label}</p>
+      <p className="text-muted-foreground text-base font-medium">{label}</p>
       <p className="text-3xl font-semibold tracking-tight">{value}</p>
-      <p className="text-muted-foreground truncate text-sm">{hint}</p>
+      <p className="text-muted-foreground truncate text-base">{hint}</p>
     </Card>
   );
 }
@@ -69,7 +69,7 @@ async function DashboardContent() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="text-muted-foreground text-sm font-medium">
+        <p className="text-muted-foreground text-base font-medium">
           {formatInTimeZone(now, tz, "EEEE, MMMM d")}
         </p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">
@@ -89,7 +89,7 @@ async function DashboardContent() {
 
       <div className="bg-background flex flex-wrap items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-6 shadow-sm">
         <div className="flex min-w-0 items-center gap-4">
-          <span className="text-muted-foreground shrink-0 text-sm font-medium">Booking link</span>
+          <span className="text-muted-foreground shrink-0 text-base font-medium">Booking link</span>
           <CopyLink path={`/${username}`} label={`${host}/${username}`} />
         </div>
         <Link

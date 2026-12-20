@@ -32,7 +32,7 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
           <AvatarFallback>{(host.name ?? username)[0]?.toUpperCase()}</AvatarFallback>
         </Avatar>
         <h1 className="text-3xl font-semibold">{host.name ?? username}</h1>
-        <p className="text-muted-foreground text-lg">Pick a meeting type to book a time.</p>
+        <p className="text-muted-foreground text-base">Pick a meeting type to book a time.</p>
       </div>
       <div className="space-y-4">
         {host.eventTypes.length === 0 && (

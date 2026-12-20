@@ -60,7 +60,7 @@ export function BookingForm({
         >
           <ArrowLeft className="size-5" /> Back
         </Link>
-        <p className="text-muted-foreground pt-2 text-lg">{hostName}</p>
+        <p className="text-muted-foreground pt-2 text-base">{hostName}</p>
         <h1 className="text-3xl leading-tight font-semibold">{title}</h1>
         <p className="text-muted-foreground flex items-center gap-2">
           <Clock className="size-5 shrink-0" /> {duration} min

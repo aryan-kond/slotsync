@@ -10,7 +10,12 @@ export function UserMenu() {
         await signOut({ redirectTo: "/" });
       }}
     >
-      <Button type="submit" variant="outline" className="px-4 sm:px-5" aria-label="Log out">
+      <Button
+        type="submit"
+        variant="outline"
+        className="min-w-0 px-4 sm:min-w-36 sm:px-7"
+        aria-label="Log out"
+      >
         <LogOut />
         <span className="hidden sm:inline">Log out</span>
       </Button>

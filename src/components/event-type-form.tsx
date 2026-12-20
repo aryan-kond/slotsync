@@ -70,8 +70,8 @@ function TileGroup({
           onClick={() => onPick(t.value)}
           className={cn(base, !custom && value === t.value ? on : off)}
         >
-          <span className="text-lg leading-none font-semibold">{t.top}</span>
-          <span className="text-muted-foreground mt-1 text-xs">{t.bottom}</span>
+          <span className="text-base leading-none font-semibold">{t.top}</span>
+          <span className="text-muted-foreground mt-1 text-base">{t.bottom}</span>
         </button>
       ))}
       <button
@@ -80,8 +80,8 @@ function TileGroup({
         onClick={onCustom}
         className={cn(base, custom ? on : off)}
       >
-        <span className="text-lg leading-none font-semibold">Custom</span>
-        <span className="text-muted-foreground mt-1 text-xs">minutes</span>
+        <span className="text-base leading-none font-semibold">Custom</span>
+        <span className="text-muted-foreground mt-1 text-base">minutes</span>
       </button>
     </div>
   );
@@ -111,7 +111,7 @@ function MinutesInput({
         onChange={(e) => onChange(Number(e.target.value))}
         className={cn(inputClass, "pr-20")}
       />
-      <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-sm">
+      <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-base">
         minutes
       </span>
     </div>

@@ -86,7 +86,7 @@ export function AvailabilityForm({
                   onCheckedChange={(v) => updateDay(dow, { enabled: v })}
                   aria-label={`Toggle ${DAY_NAMES[dow]}`}
                 />
-                <span className="text-lg font-medium">{DAY_NAMES[dow]}</span>
+                <span className="text-base font-medium">{DAY_NAMES[dow]}</span>
               </div>
               {day.enabled ? (
                 <div className="flex items-center gap-3">

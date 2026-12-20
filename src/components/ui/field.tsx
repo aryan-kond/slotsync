@@ -8,7 +8,7 @@ export const textareaClass =
 
 // For inputs with a fixed prefix like "slotsync.app/"
 export const prefixWrapperClass =
-  "flex items-center rounded-full border-2 border-foreground/15 bg-background pl-5 transition-shadow focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15";
+  "flex items-center rounded-full border-2 border-foreground/15 bg-background pl-5 font-mono transition-shadow focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15";
 export const prefixInputClass =
   "h-11 w-full rounded-full bg-transparent pr-5 text-base outline-none";
 
@@ -30,14 +30,14 @@ export function Field({
 }) {
   return (
     <div className={cn("space-y-2", className)}>
-      <label htmlFor={htmlFor} className="block pl-5 text-sm font-semibold">
+      <label htmlFor={htmlFor} className="block pl-5 text-base font-semibold">
         {label}
       </label>
       {children}
       {error ? (
-        <p className="text-destructive pl-5 text-sm">{error}</p>
+        <p className="text-destructive pl-5 text-base">{error}</p>
       ) : hint ? (
-        <p className="text-muted-foreground pl-5 text-sm">{hint}</p>
+        <p className="text-muted-foreground pl-5 text-base">{hint}</p>
       ) : null}
     </div>
   );

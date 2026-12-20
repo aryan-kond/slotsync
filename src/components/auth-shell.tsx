@@ -29,7 +29,7 @@ export function AuthShell({
 
 export function AuthDivider() {
   return (
-    <div className="text-muted-foreground flex items-center gap-4 text-sm">
+    <div className="text-muted-foreground flex items-center gap-4 text-base">
       <span className="bg-border h-px flex-1" />
       or
       <span className="bg-border h-px flex-1" />

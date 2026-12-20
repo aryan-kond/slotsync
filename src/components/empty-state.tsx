@@ -29,7 +29,7 @@ export function EmptyState() {
       </Link>
 
       <div className="w-full space-y-4 border-t pt-8">
-        <p className="text-muted-foreground text-sm font-medium">Quick start</p>
+        <p className="text-muted-foreground text-base font-medium">Quick start</p>
         <div className="grid gap-4 text-left sm:grid-cols-3">
           {Object.entries(EVENT_TEMPLATES).map(([key, t]) => (
             <Link
@@ -40,8 +40,8 @@ export function EmptyState() {
               <StatusBadge icon={<Clock className="size-3.5" />} className="self-start">
                 {t.duration} min
               </StatusBadge>
-              <p className="text-lg font-semibold">{t.name}</p>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t.description}</p>
+              <p className="text-base font-semibold">{t.name}</p>
+              <p className="text-muted-foreground text-base leading-relaxed">{t.description}</p>
             </Link>
           ))}
         </div>

@@ -26,7 +26,7 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {notLinked && (
-        <p className="rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-800">
+        <p className="rounded-2xl bg-amber-50 px-5 py-3 text-base text-amber-800">
           That email is registered with a password. Log in with it below.
         </p>
       )}
@@ -38,7 +38,6 @@ export function LoginForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
           className={inputClass}
         />
       </Field>
@@ -48,7 +47,6 @@ export function LoginForm() {
           value={password}
           onChange={setPassword}
           autoComplete="current-password"
-          placeholder="Your password"
         />
       </Field>
       <Button type="submit" className="w-full" disabled={pending}>

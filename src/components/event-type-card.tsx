@@ -59,13 +59,14 @@ export function EventTypeCard({ username, eventType }: Props) {
         {eventType.bufferMinutes > 0 && ` · ${eventType.bufferMinutes} min buffer`}
       </p>
 
-      <CopyLink path={path} label={path} className="text-sm" />
+      <CopyLink path={path} label={path} className="text-base" />
 
       {confirming ? (
         <div className="space-y-3">
-          <p className="text-destructive text-sm">This also deletes its bookings. Sure?</p>
+          <p className="text-destructive text-base">This also deletes its bookings. Sure?</p>
           <div className="flex gap-3">
             <Button
+              className="min-w-0 flex-1"
               variant="destructive"
               disabled={pending}
               onClick={() =>
@@ -74,23 +75,35 @@ export function EventTypeCard({ username, eventType }: Props) {
             >
               Delete
             </Button>
-            <Button variant="outline" onClick={() => setConfirming(false)}>
+            <Button
+              className="min-w-0 flex-1"
+              variant="outline"
+              onClick={() => setConfirming(false)}
+            >
               Keep
             </Button>
           </div>
         </div>
       ) : (
         <div className="flex flex-wrap gap-3">
-          <Link href={path} target="_blank" className={buttonVariants({ variant: "outline" })}>
+          <Link
+            href={path}
+            target="_blank"
+            className={buttonVariants({ variant: "outline", className: "min-w-0 flex-1" })}
+          >
             View
           </Link>
           <Link
             href={`/dashboard/event-types/${eventType.id}`}
-            className={buttonVariants({ variant: "outline" })}
+            className={buttonVariants({ variant: "outline", className: "min-w-0 flex-1" })}
           >
             Edit
           </Link>
-          <Button variant="ghost" className="text-destructive" onClick={() => setConfirming(true)}>
+          <Button
+            variant="ghost"
+            className="text-destructive min-w-0 flex-1"
+            onClick={() => setConfirming(true)}
+          >
             Delete
           </Button>
         </div>

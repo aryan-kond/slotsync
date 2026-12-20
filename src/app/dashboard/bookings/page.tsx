@@ -52,7 +52,7 @@ async function BookingsLoader() {
         <h2 className="text-2xl font-semibold">Upcoming</h2>
         {upcoming.length === 0 ? (
           <Card className="items-center rounded-3xl border-dashed p-12 text-center shadow-none">
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground text-base">
               No upcoming meetings. Share your link to get booked!
             </p>
           </Card>
