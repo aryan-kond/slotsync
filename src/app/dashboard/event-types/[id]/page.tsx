@@ -21,7 +21,7 @@ async function EditLoader({ params }: { params: Promise<{ id: string }> }) {
 export default function EditEventTypePage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
-      <h1 className="text-4xl font-bold tracking-tight">Edit event type</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Edit event</h1>
       <Suspense fallback={<div className="h-96" />}>
         <EditLoader params={params} />
       </Suspense>

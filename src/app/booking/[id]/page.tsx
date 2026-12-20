@@ -34,7 +34,9 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
         <Check className="size-8" />
       </div>
       <div>
-        <h1 className="text-3xl font-bold">{cancelled ? "Booking cancelled" : "You're booked!"}</h1>
+        <h1 className="text-2xl font-semibold">
+          {cancelled ? "Booking cancelled" : "You're booked!"}
+        </h1>
         <p className="text-muted-foreground mt-2">
           {cancelled
             ? "This meeting was cancelled."
@@ -78,7 +80,7 @@ export default function BookingConfirmationPage({ params }: { params: Promise<{ 
         <Details params={params} />
       </Suspense>
       <Link href="/" className="text-muted-foreground mt-8">
-        Powered by <span className="text-primary font-bold">SlotSync</span>
+        Powered by <span className="text-primary font-semibold">SlotSync</span>
       </Link>
     </div>
   );

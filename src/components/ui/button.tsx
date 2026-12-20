@@ -13,16 +13,16 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-2 border-foreground/15 bg-background hover:border-foreground/30 hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-12 px-8",
-        sm: "h-12 px-8",
-        lg: "h-12 px-8",
-        icon: "size-12",
+        default: "h-11 px-6",
+        sm: "h-11 px-6",
+        lg: "h-11 px-6",
+        icon: "size-11",
       },
     },
     defaultVariants: {

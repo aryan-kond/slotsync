@@ -11,10 +11,10 @@ declare module "next-auth" {
 }
 
 // Turns "john.doe@gmail.com" into "johndoe" (adds digits if taken)
-async function uniqueUsername(email: string) {
+async function uniqueUsername(name: string | null | undefined, email: string) {
+  const source = name?.trim() || email.split("@")[0];
   const base =
-    email
-      .split("@")[0]
+    source
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "")
       .slice(0, 20) || "user";
@@ -44,7 +44,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!user.id || !user.email) return;
       await prisma.user.update({
         where: { id: user.id },
-        data: { username: await uniqueUsername(user.email) },
+        data: { username: await uniqueUsername(user.name, user.email) },
       });
     },
   },

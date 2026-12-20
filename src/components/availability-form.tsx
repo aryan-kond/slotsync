@@ -45,7 +45,7 @@ export function AvailabilityForm({
   return (
     <div className="space-y-8">
       <Card className="gap-4 rounded-3xl p-8 shadow-sm">
-        <h2 className="text-xl font-semibold">Your timezone</h2>
+        <h2 className="text-xl font-semibold">Timezone</h2>
         <div className="flex flex-col gap-3 sm:flex-row">
           <select
             value={timezone}
@@ -66,7 +66,7 @@ export function AvailabilityForm({
             variant="outline"
             onClick={() => setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone)}
           >
-            Use my device timezone
+            Use device
           </Button>
         </div>
       </Card>

@@ -139,7 +139,7 @@ export function BookingPicker({
           <AvatarFallback>{hostName[0]?.toUpperCase()}</AvatarFallback>
         </Avatar>
         <p className="text-muted-foreground text-lg">{hostName}</p>
-        <h1 className="text-3xl leading-tight font-bold">{title}</h1>
+        <h1 className="text-3xl leading-tight font-semibold">{title}</h1>
         <p className="text-muted-foreground flex items-center gap-2">
           <Clock className="size-5" /> {duration} min
         </p>
@@ -166,7 +166,7 @@ export function BookingPicker({
               >
                 <ChevronLeft />
               </Button>
-              <span className="min-w-40 text-center text-lg font-semibold">
+              <span className="min-w-40 text-center text-base font-semibold">
                 {new Date(Date.UTC(view.y, view.m, 1)).toLocaleString("en-US", {
                   month: "long",
                   year: "numeric",
@@ -248,7 +248,7 @@ export function BookingPicker({
       {/* Time slots */}
       {selectedDate && daySlots.length > 0 && (
         <div className="border-t p-8 md:border-t-0 md:border-l">
-          <h3 className="mb-4 text-lg font-semibold">
+          <h3 className="mb-4 text-base font-semibold">
             {formatInTimeZone(daySlots[0], tz, "EEEE, MMMM d")}
           </h3>
           <div className="flex max-h-[26rem] flex-col gap-3 overflow-y-auto pr-1">

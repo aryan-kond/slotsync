@@ -1,17 +1,15 @@
-import Link from "next/link";
 import { signIn } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Logo } from "@/components/logo";
 
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6">
-      <Link href="/" className="text-primary mb-8 text-3xl font-bold">
-        SlotSync
-      </Link>
+      <Logo className="mb-8 h-10" />
       <Card className="w-full max-w-md gap-6 rounded-3xl p-10 text-center shadow-sm">
         <div>
-          <h1 className="text-3xl font-bold">Welcome back</h1>
+          <h1 className="text-2xl font-semibold">Welcome back</h1>
           <p className="text-muted-foreground mt-2">Sign in to manage your booking page.</p>
         </div>
         <form

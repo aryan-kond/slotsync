@@ -1,19 +1,44 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { formatInTimeZone } from "date-fns-tz";
+import { Plus } from "lucide-react";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { CopyLink } from "@/components/copy-link";
+import { EmptyState } from "@/components/empty-state";
 import { EventTypeCard } from "@/components/event-type-card";
+
+function greeting(hour: number) {
+  return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+}
+
+function Stat({ label, value, hint }: { label: string; value: string | number; hint: string }) {
+  return (
+    <Card className="gap-1 rounded-3xl p-6 shadow-sm">
+      <p className="text-muted-foreground text-sm font-medium">{label}</p>
+      <p className="text-3xl font-semibold tracking-tight">{value}</p>
+      <p className="text-muted-foreground truncate text-sm">{hint}</p>
+    </Card>
+  );
+}
 
 async function DashboardContent() {
   const session = await auth();
   if (!session) redirect("/login");
   const userId = session.user.id;
 
-  const [user, eventTypes] = await Promise.all([
-    prisma.user.findUnique({ where: { id: userId }, select: { name: true, username: true } }),
+  const now = new Date();
+  const weekEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const upcoming = { hostId: userId, status: "CONFIRMED" as const, startTime: { gt: now } };
+
+  const [user, eventTypes, upcomingCount, weekCount, next] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { name: true, username: true, timezone: true },
+    }),
     prisma.eventType.findMany({
       where: { userId },
       orderBy: { createdAt: "asc" },
@@ -26,43 +51,72 @@ async function DashboardContent() {
         active: true,
       },
     }),
+    prisma.booking.count({ where: upcoming }),
+    prisma.booking.count({ where: { ...upcoming, startTime: { gt: now, lt: weekEnd } } }),
+    prisma.booking.findFirst({
+      where: upcoming,
+      orderBy: { startTime: "asc" },
+      select: { startTime: true, guestName: true },
+    }),
   ]);
 
+  const tz = user?.timezone ?? "Asia/Kolkata";
   const firstName = user?.name?.split(" ")[0] ?? "there";
   const username = user?.username ?? "";
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/^https?:\/\//, "");
+  const host = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/^https?:\/\//, "");
+  const hour = Number(formatInTimeZone(now, tz, "H"));
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h1 className="text-4xl font-bold tracking-tight">Hi, {firstName} 👋</h1>
-          <p className="text-muted-foreground mt-2 text-lg">
-            Your booking link:{" "}
-            <span className="text-primary font-semibold">
-              {appUrl}/{username}
-            </span>
-          </p>
+      <div>
+        <p className="text-muted-foreground text-sm font-medium">
+          {formatInTimeZone(now, tz, "EEEE, MMMM d")}
+        </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">
+          {greeting(hour)}, {firstName}
+        </h1>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Stat label="Upcoming" value={upcomingCount} hint="Confirmed meetings" />
+        <Stat label="This week" value={weekCount} hint="Next 7 days" />
+        <Stat
+          label="Next meeting"
+          value={next ? formatInTimeZone(next.startTime, tz, "EEE, h:mmaaa") : "None"}
+          hint={next ? `with ${next.guestName}` : "Share your link to get booked"}
+        />
+      </div>
+
+      <div className="bg-background flex flex-wrap items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-6 shadow-sm">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="text-muted-foreground shrink-0 text-sm font-medium">Booking link</span>
+          <CopyLink path={`/${username}`} label={`${host}/${username}`} />
         </div>
-        <Link href="/dashboard/event-types/new" className={buttonVariants({ size: "lg" })}>
-          + New event type
+        <Link
+          href={`/${username}`}
+          target="_blank"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          View page
         </Link>
       </div>
 
       {eventTypes.length === 0 ? (
-        <Card className="items-center gap-4 rounded-3xl border-dashed p-12 text-center shadow-none">
-          <h2 className="text-2xl font-semibold">No event types yet</h2>
-          <p className="text-muted-foreground">Create your first one, like a 15-min intro call.</p>
-          <Link href="/dashboard/event-types/new" className={buttonVariants({ size: "lg" })}>
-            Create event type
-          </Link>
-        </Card>
+        <EmptyState />
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {eventTypes.map((et) => (
-            <EventTypeCard key={et.id} eventType={et} username={username} />
-          ))}
-        </div>
+        <section className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold">Event types</h2>
+            <Link href="/dashboard/event-types/new" className={buttonVariants()}>
+              <Plus /> New event
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {eventTypes.map((et) => (
+              <EventTypeCard key={et.id} eventType={et} username={username} />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

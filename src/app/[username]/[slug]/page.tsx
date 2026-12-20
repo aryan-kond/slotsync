@@ -35,7 +35,7 @@ export default function BookingPage({
         <Loader params={params} />
       </Suspense>
       <Link href="/" className="text-muted-foreground mt-8">
-        Powered by <span className="text-primary font-bold">SlotSync</span>
+        Powered by <span className="text-primary font-semibold">SlotSync</span>
       </Link>
     </div>
   );

@@ -63,7 +63,7 @@ async function BookingsLoader() {
 
       {past.length > 0 && (
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold">Past and cancelled</h2>
+          <h2 className="text-2xl font-semibold">History</h2>
           {past.map((b) => (
             <BookingCard key={b.id} b={b} />
           ))}
@@ -76,7 +76,7 @@ async function BookingsLoader() {
 export default function BookingsPage() {
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-bold tracking-tight">Bookings</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Bookings</h1>
       <Suspense fallback={<div className="h-96" />}>
         <BookingsLoader />
       </Suspense>

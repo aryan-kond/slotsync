@@ -16,19 +16,31 @@ type Initial = {
   bufferMinutes: number;
 };
 
+type Defaults = { title: string; slug: string; description: string; duration: number };
+
 const DURATIONS = [15, 30, 45, 60];
 const BUFFERS = [0, 5, 10, 15, 30];
 
 const fieldClass =
   "w-full border bg-background px-5 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-export function EventTypeForm({ initial, username }: { initial?: Initial; username: string }) {
+export function EventTypeForm({
+  initial,
+  defaults,
+  username,
+}: {
+  initial?: Initial;
+  defaults?: Defaults;
+  username: string;
+}) {
   const router = useRouter();
-  const [title, setTitle] = useState(initial?.title ?? "");
-  const [slug, setSlug] = useState(initial?.slug ?? "");
+  const [title, setTitle] = useState(initial?.title ?? defaults?.title ?? "");
+  const [slug, setSlug] = useState(initial?.slug ?? defaults?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(!!initial);
-  const [description, setDescription] = useState(initial?.description ?? "");
-  const [duration, setDuration] = useState(initial?.duration ?? 30);
+  const [description, setDescription] = useState(
+    initial?.description ?? defaults?.description ?? "",
+  );
+  const [duration, setDuration] = useState(initial?.duration ?? defaults?.duration ?? 30);
   const [buffer, setBuffer] = useState(initial?.bufferMinutes ?? 0);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -49,7 +61,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
   return (
     <Card className="gap-8 rounded-3xl p-8 shadow-sm md:p-10">
       <div className="space-y-2">
-        <label className="text-lg font-semibold">Event name</label>
+        <label className="text-base font-semibold">Event name</label>
         <input
           value={title}
           onChange={(e) => {
@@ -62,7 +74,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
       </div>
 
       <div className="space-y-2">
-        <label className="text-lg font-semibold">Link</label>
+        <label className="text-base font-semibold">Link</label>
         <div className="bg-background focus-within:ring-ring/50 flex items-center rounded-full border pl-5 focus-within:ring-[3px]">
           <span className="text-muted-foreground">/{username}/</span>
           <input
@@ -78,7 +90,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
       </div>
 
       <div className="space-y-2">
-        <label className="text-lg font-semibold">Description (optional)</label>
+        <label className="text-base font-semibold">Description (optional)</label>
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -89,7 +101,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
       </div>
 
       <div className="space-y-3">
-        <label className="text-lg font-semibold">Duration</label>
+        <label className="text-base font-semibold">Duration</label>
         <div className="flex flex-wrap items-center gap-3">
           {DURATIONS.map((d) => (
             <Button
@@ -116,7 +128,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
       </div>
 
       <div className="space-y-3">
-        <label className="text-lg font-semibold">Buffer after meeting</label>
+        <label className="text-base font-semibold">Buffer time</label>
         <div className="flex flex-wrap gap-3">
           {BUFFERS.map((b) => (
             <Button
@@ -138,7 +150,7 @@ export function EventTypeForm({ initial, username }: { initial?: Initial; userna
 
       <div className="flex gap-3">
         <Button size="lg" onClick={onSubmit} disabled={pending}>
-          {pending ? "Saving..." : initial ? "Save changes" : "Create event type"}
+          {pending ? "Saving..." : initial ? "Save changes" : "Create event"}
         </Button>
         <Button size="lg" variant="outline" onClick={() => router.push("/dashboard")}>
           Cancel

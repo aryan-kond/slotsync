@@ -33,7 +33,7 @@ export default function AvailabilityPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">Availability</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Availability</h1>
         <p className="text-muted-foreground mt-2 text-lg">
           Set when people can book you. Guests only see times inside these hours.
         </p>

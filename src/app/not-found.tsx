@@ -4,8 +4,8 @@ import { buttonVariants } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="text-primary text-7xl font-bold">404</p>
-      <h1 className="text-3xl font-bold">We couldn&apos;t find that page</h1>
+      <p className="text-primary text-7xl font-semibold">404</p>
+      <h1 className="text-2xl font-semibold">We couldn&apos;t find that page</h1>
       <p className="text-muted-foreground max-w-md text-lg">
         The link may be wrong, or the host may have changed or turned off this event.
       </p>

@@ -46,7 +46,7 @@ export default function ReschedulePage({ params }: { params: Promise<{ id: strin
         <Link href="/dashboard/bookings" className="text-muted-foreground hover:text-foreground">
           ← Back to bookings
         </Link>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight">Reschedule</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Reschedule</h1>
       </div>
       <Suspense fallback={<div className="h-[34rem]" />}>
         <Loader params={params} />

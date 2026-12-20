@@ -20,8 +20,8 @@ export function UsernameForm({ initial, host }: { initial: string; host: string 
   return (
     <Card className="gap-6 rounded-3xl p-8 shadow-sm">
       <div className="space-y-2">
-        <label htmlFor="username" className="text-lg font-semibold">
-          Your booking link
+        <label htmlFor="username" className="text-base font-semibold">
+          Booking link
         </label>
         <div className="bg-background focus-within:ring-ring/50 flex items-center rounded-full border pl-5 focus-within:ring-[3px]">
           <span className="text-muted-foreground">{host}/</span>

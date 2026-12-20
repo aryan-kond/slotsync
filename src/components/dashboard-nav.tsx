@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { navLinkBase } from "@/lib/nav-styles";
 
 const links = [
   { href: "/dashboard", label: "Event types" },
@@ -11,21 +12,22 @@ const links = [
   { href: "/dashboard/settings", label: "Settings" },
 ];
 
-export function DashboardNav() {
+export function DashboardNav({ className }: { className?: string }) {
   const pathname = usePathname();
-
   return (
-    <nav className="flex items-center gap-2">
+    <nav className={cn("flex items-center gap-5 md:gap-8", className)}>
       {links.map(({ href, label }) => {
-        const active = href === "/dashboard" ? pathname === href : pathname.startsWith(href);
-
+        const active =
+          href === "/dashboard"
+            ? pathname === href || pathname.startsWith("/dashboard/event-types")
+            : pathname.startsWith(href);
         return (
           <Link
             key={href}
             href={href}
             className={cn(
-              "rounded-full px-5 py-2 text-sm font-medium transition-colors",
-              active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
+              navLinkBase,
+              active ? "text-foreground after:w-full" : "text-muted-foreground",
             )}
           >
             {label}
