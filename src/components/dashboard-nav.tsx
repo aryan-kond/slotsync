@@ -8,6 +8,7 @@ const links = [
   { href: "/dashboard", label: "Event types" },
   { href: "/dashboard/bookings", label: "Bookings" },
   { href: "/dashboard/availability", label: "Availability" },
+  { href: "/dashboard/settings", label: "Settings" },
 ];
 
 export function DashboardNav() {

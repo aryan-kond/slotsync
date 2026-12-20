@@ -2,14 +2,13 @@ import NextAuth, { type DefaultSession } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import { authConfig } from "./auth.config";
+import { RESERVED_USERNAMES } from "@/lib/username";
 
 declare module "next-auth" {
   interface Session {
     user: { id: string } & DefaultSession["user"];
   }
 }
-
-const RESERVED = ["dashboard", "login", "api", "admin", "settings", "booking"];
 
 // Turns "john.doe@gmail.com" into "johndoe" (adds digits if taken)
 async function uniqueUsername(email: string) {
@@ -21,7 +20,7 @@ async function uniqueUsername(email: string) {
       .slice(0, 20) || "user";
   let candidate = base;
   while (
-    RESERVED.includes(candidate) ||
+    RESERVED_USERNAMES.includes(candidate) ||
     (await prisma.user.findUnique({ where: { username: candidate } }))
   ) {
     candidate = `${base}${Math.floor(100 + Math.random() * 900)}`;
