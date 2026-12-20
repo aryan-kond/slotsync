@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
+import { rescheduleBooking } from "@/app/dashboard/bookings/actions";
 import { useRouter } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
 import { ChevronLeft, ChevronRight, Clock, Globe } from "lucide-react";
@@ -18,6 +19,7 @@ type Props = {
   description: string | null;
   duration: number;
   slots: string[]; // ISO strings in UTC
+  rescheduleId?: string;
 };
 
 const noopSubscribe = () => () => {};
@@ -33,6 +35,7 @@ export function BookingPicker({
   description,
   duration,
   slots,
+  rescheduleId,
 }: Props) {
   const router = useRouter();
 
@@ -52,6 +55,8 @@ export function BookingPicker({
   const [cursor, setCursor] = useState<{ y: number; m: number } | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
   const tz = tzOverride ?? detectedTz;
 
   // Group slots by calendar date in the guest's timezone
@@ -100,9 +105,22 @@ export function BookingPicker({
   const daySlots = selectedDate ? (byDate.get(selectedDate) ?? []) : [];
 
   function confirm(iso: string) {
-    router.push(
-      `/${username}/${slug}/book?start=${encodeURIComponent(iso)}&tz=${encodeURIComponent(tz)}`,
-    );
+    if (!rescheduleId) {
+      router.push(
+        `/${username}/${slug}/book?start=${encodeURIComponent(iso)}&tz=${encodeURIComponent(tz)}`,
+      );
+      return;
+    }
+    setError(null);
+    startTransition(async () => {
+      const res = await rescheduleBooking(rescheduleId, iso);
+      if (res.ok) {
+        router.push("/dashboard/bookings");
+        router.refresh();
+      } else {
+        setError(res.error);
+      }
+    });
   }
 
   return (
@@ -241,8 +259,9 @@ export function BookingPicker({
                   <div className="bg-foreground/75 grid h-12 flex-1 place-items-center rounded-full font-semibold text-white">
                     {label}
                   </div>
-                  <Button className="flex-1" onClick={() => confirm(iso)}>
-                    Confirm
+                  {error && <p className="text-destructive mt-4">{error}</p>}
+                  <Button className="flex-1" disabled={pending} onClick={() => confirm(iso)}>
+                    {pending ? "Saving..." : "Confirm"}
                   </Button>
                 </div>
               ) : (

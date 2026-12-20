@@ -5,12 +5,18 @@ import { computeSlots } from "@/lib/slots";
 export async function getOpenSlots(
   host: { id: string; timezone: string },
   eventType: { duration: number; bufferMinutes: number },
+  excludeBookingId?: string,
 ) {
   const now = new Date();
   const [windows, bookings] = await Promise.all([
     prisma.availability.findMany({ where: { userId: host.id } }),
     prisma.booking.findMany({
-      where: { hostId: host.id, status: "CONFIRMED", endTime: { gt: now } },
+      where: {
+        hostId: host.id,
+        status: "CONFIRMED",
+        endTime: { gt: now },
+        ...(excludeBookingId ? { id: { not: excludeBookingId } } : {}),
+      },
       select: {
         startTime: true,
         endTime: true,
