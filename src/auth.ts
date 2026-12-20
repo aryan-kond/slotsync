@@ -1,8 +1,11 @@
 import NextAuth, { type DefaultSession } from "next-auth";
+import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { uniqueUsername } from "@/lib/username";
+import { loginSchema } from "@/lib/validations/auth";
 import { authConfig } from "./auth.config";
-import { RESERVED_USERNAMES } from "@/lib/username";
 
 declare module "next-auth" {
   interface Session {
@@ -10,28 +13,28 @@ declare module "next-auth" {
   }
 }
 
-// Turns "john.doe@gmail.com" into "johndoe" (adds digits if taken)
-async function uniqueUsername(name: string | null | undefined, email: string) {
-  const source = name?.trim() || email.split("@")[0];
-  const base =
-    source
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "")
-      .slice(0, 20) || "user";
-  let candidate = base;
-  while (
-    RESERVED_USERNAMES.includes(candidate) ||
-    (await prisma.user.findUnique({ where: { username: candidate } }))
-  ) {
-    candidate = `${base}${Math.floor(100 + Math.random() * 900)}`;
-  }
-  return candidate;
-}
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
+  providers: [
+    ...authConfig.providers,
+    Credentials({
+      credentials: { email: {}, password: {} },
+      async authorize(raw) {
+        const parsed = loginSchema.safeParse(raw);
+        if (!parsed.success) return null;
+
+        const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });
+        if (!user?.passwordHash) return null;
+
+        const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
+        if (!valid) return null;
+
+        return { id: user.id, name: user.name, email: user.email, image: user.image };
+      },
+    }),
+  ],
   callbacks: {
     ...authConfig.callbacks,
     session({ session, token }) {

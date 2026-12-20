@@ -39,7 +39,7 @@ export default function Home() {
             <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
               Log in
             </Link>
-            <Link href="/login" className={buttonVariants()}>
+            <Link href="/signup" className={buttonVariants()}>
               Get started
             </Link>
           </div>
@@ -56,7 +56,7 @@ export default function Home() {
             you free Tuesday?&quot; back-and-forth.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/login" className={buttonVariants()}>
+            <Link href="/signup" className={buttonVariants()}>
               Sign up free
             </Link>
             <Link href="#features" className={buttonVariants({ variant: "outline" })}>

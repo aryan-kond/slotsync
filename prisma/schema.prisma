@@ -18,6 +18,7 @@ model User {
   email         String      @unique
   emailVerified DateTime?
   image         String?
+  passwordHash  String?
   username      String?     @unique // the /yourname part of the booking link
   timezone      String      @default("Asia/Kolkata")
   createdAt     DateTime    @default(now())

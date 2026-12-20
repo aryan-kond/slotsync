@@ -8,7 +8,7 @@ export const authConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       if (nextUrl.pathname.startsWith("/dashboard")) return isLoggedIn;
-      if (nextUrl.pathname === "/login" && isLoggedIn) {
+      if (["/login", "/signup"].includes(nextUrl.pathname) && isLoggedIn) {
         return Response.redirect(new URL("/dashboard", nextUrl));
       }
       return true;
