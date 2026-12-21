@@ -57,7 +57,7 @@ function TileGroup({
 }) {
   const base =
     "flex flex-col items-center justify-center rounded-2xl border-2 px-2 py-3 transition-all duration-200 hover:-translate-y-0.5";
-  const on = "border-primary bg-primary/5 text-primary shadow-sm";
+  const on = "border-primary bg-primary/5 text-primary shadow-glass";
   const off = "border-foreground/15";
 
   return (
@@ -160,7 +160,7 @@ export function EventTypeForm({
   }
 
   return (
-    <Card className="gap-8 rounded-3xl p-8 shadow-sm md:p-10">
+    <Card className="shadow-glass gap-8 rounded-3xl p-8 md:p-10">
       <Field label="Event name" htmlFor="title">
         <input
           id="title"

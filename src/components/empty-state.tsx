@@ -8,7 +8,7 @@ import { EVENT_TEMPLATES } from "@/lib/event-templates";
 
 export function EmptyState() {
   return (
-    <Card className="items-center gap-8 rounded-3xl border-2 border-dashed p-10 text-center shadow-none md:p-14">
+    <Card className="border-foreground/20 items-center gap-8 rounded-3xl border-2 border-dashed p-10 text-center shadow-none md:p-14">
       <div className="relative w-full max-w-sm">
         <EmptyScene className="w-full" />
         <div className="absolute top-0 right-0 grid size-14 place-items-center rounded-2xl bg-white shadow-md ring-1 ring-black/5">
@@ -35,7 +35,7 @@ export function EmptyState() {
             <Link
               key={key}
               href={`/dashboard/event-types/new?t=${key}`}
-              className="card-lift border-foreground/10 bg-background flex flex-col gap-3 rounded-2xl border-2 p-6"
+              className="card-lift glass flex flex-col gap-3 rounded-2xl p-6"
             >
               <StatusBadge icon={<Clock className="size-3.5" />} className="self-start">
                 {t.duration} min

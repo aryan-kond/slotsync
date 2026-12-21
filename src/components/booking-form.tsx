@@ -52,7 +52,7 @@ export function BookingForm({
   }
 
   return (
-    <Card className="grid w-full max-w-4xl gap-0 overflow-hidden rounded-3xl p-0 shadow-sm md:grid-cols-[20rem_1fr]">
+    <Card className="shadow-glass grid w-full max-w-4xl gap-0 overflow-hidden rounded-3xl p-0 md:grid-cols-[20rem_1fr]">
       <div className="space-y-4 border-b p-8 md:border-r md:border-b-0">
         <Link
           href={`/${username}/${slug}`}

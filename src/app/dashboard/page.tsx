@@ -17,7 +17,7 @@ function greeting(hour: number) {
 
 function Stat({ label, value, hint }: { label: string; value: string | number; hint: string }) {
   return (
-    <Card className="gap-1 rounded-3xl p-6 shadow-sm">
+    <Card className="shadow-glass gap-1 rounded-3xl p-6">
       <p className="text-muted-foreground text-base font-medium">{label}</p>
       <p className="text-3xl font-semibold tracking-tight">{value}</p>
       <p className="text-muted-foreground truncate text-base">{hint}</p>
@@ -32,7 +32,11 @@ async function DashboardContent() {
 
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-  const upcoming = { hostId: userId, status: "CONFIRMED" as const, startTime: { gt: now } };
+  const upcoming = {
+    hostId: userId,
+    status: "CONFIRMED" as const,
+    startTime: { gt: now },
+  };
 
   const [user, eventTypes, upcomingCount, weekCount, next] = await Promise.all([
     prisma.user.findUnique({
@@ -52,7 +56,12 @@ async function DashboardContent() {
       },
     }),
     prisma.booking.count({ where: upcoming }),
-    prisma.booking.count({ where: { ...upcoming, startTime: { gt: now, lt: weekEnd } } }),
+    prisma.booking.count({
+      where: {
+        ...upcoming,
+        startTime: { gt: now, lt: weekEnd },
+      },
+    }),
     prisma.booking.findFirst({
       where: upcoming,
       orderBy: { startTime: "asc" },
@@ -87,7 +96,7 @@ async function DashboardContent() {
         />
       </div>
 
-      <div className="bg-background flex flex-wrap items-center justify-between gap-3 rounded-full border py-2 pr-2 pl-6 shadow-sm">
+      <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-full py-2 pr-2 pl-6">
         <div className="flex min-w-0 items-center gap-4">
           <span className="text-muted-foreground shrink-0 text-base font-medium">Booking link</span>
           <CopyLink path={`/${username}`} label={`${host}/${username}`} />

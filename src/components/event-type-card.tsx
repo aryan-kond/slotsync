@@ -39,7 +39,7 @@ export function EventTypeCard({ username, eventType }: Props) {
   return (
     <Card
       className={cn(
-        "card-lift gap-5 rounded-3xl border-t-4 p-6 shadow-sm",
+        "card-lift shadow-glass gap-5 rounded-3xl border-t-4 p-6",
         !active && "opacity-60",
       )}
     >

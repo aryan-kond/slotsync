@@ -7,7 +7,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <header className="z-40 px-4 pt-4 md:sticky md:top-0 md:px-6">
-        <div className="bg-background/90 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border pr-2.5 pl-6 shadow-sm backdrop-blur">
+        <div className="glass mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full pr-2.5 pl-6">
           <Logo />
           <Suspense fallback={<div className="hidden h-9 md:block" />}>
             <DashboardNav className="hidden md:flex" />

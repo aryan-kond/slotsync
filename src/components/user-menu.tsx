@@ -16,7 +16,7 @@ export function UserMenu() {
         className="min-w-0 px-4 sm:min-w-36 sm:px-7"
         aria-label="Log out"
       >
-        <LogOut />
+        <LogOut className="text-red-600" />
         <span className="hidden sm:inline">Log out</span>
       </Button>
     </form>

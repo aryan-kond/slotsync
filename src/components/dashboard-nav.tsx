@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { navLinkBase } from "@/lib/nav-styles";
 
 const links = [
-  { href: "/dashboard", label: "Event types" },
+  { href: "/dashboard", label: "Home" },
   { href: "/dashboard/bookings", label: "Bookings" },
   { href: "/dashboard/availability", label: "Availability" },
   { href: "/dashboard/settings", label: "Settings" },
@@ -15,7 +14,7 @@ const links = [
 export function DashboardNav({ className }: { className?: string }) {
   const pathname = usePathname();
   return (
-    <nav className={cn("flex items-center gap-5 md:gap-8", className)}>
+    <nav className={cn("flex flex-wrap items-center gap-1", className)}>
       {links.map(({ href, label }) => {
         const active =
           href === "/dashboard"
@@ -25,9 +24,10 @@ export function DashboardNav({ className }: { className?: string }) {
           <Link
             key={href}
             href={href}
+            data-active={active}
             className={cn(
-              navLinkBase,
-              active ? "text-foreground after:w-full" : "text-muted-foreground",
+              "nav-link rounded-full px-3 py-2 text-base font-medium transition-colors md:px-5",
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {label}

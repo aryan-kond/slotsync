@@ -29,7 +29,7 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
   });
 
   return (
-    <Card className="w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center shadow-sm">
+    <Card className="shadow-glass w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center">
       <div className="bg-primary/10 text-primary grid size-16 place-items-center rounded-full">
         <Check className="size-8" />
       </div>

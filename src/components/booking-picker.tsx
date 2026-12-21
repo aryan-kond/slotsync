@@ -77,7 +77,7 @@ export function BookingPicker({
     return list.includes(tz) ? list : [tz, ...list];
   }, [mounted, tz]);
 
-  if (!mounted) return <Card className="h-[34rem] w-full max-w-5xl rounded-3xl shadow-sm" />;
+  if (!mounted) return <Card className="shadow-glass h-[34rem] w-full max-w-5xl rounded-3xl" />;
 
   const dates = [...byDate.keys()].sort();
   const monthIndex = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
@@ -126,7 +126,7 @@ export function BookingPicker({
   return (
     <Card
       className={cn(
-        "grid w-full gap-0 overflow-hidden rounded-3xl p-0 shadow-sm",
+        "shadow-glass grid w-full gap-0 overflow-hidden rounded-3xl p-0",
         selectedDate
           ? "max-w-6xl md:grid-cols-[18rem_1fr_17rem]"
           : "max-w-4xl md:grid-cols-[18rem_1fr]",

@@ -51,7 +51,7 @@ export default function Home() {
 
         <section className="grid gap-6 pb-24 md:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <Card key={title} className="card-lift gap-3 rounded-3xl p-8 shadow-sm">
+            <Card key={title} className="card-lift shadow-glass gap-3 rounded-3xl p-8">
               <Icon className="text-primary size-7" />
               <h3 className="text-lg font-semibold">{title}</h3>
               <p className="text-muted-foreground">{text}</p>

@@ -44,7 +44,7 @@ export function AvailabilityForm({
 
   return (
     <div className="space-y-8">
-      <Card className="gap-4 rounded-3xl p-8 shadow-sm">
+      <Card className="shadow-glass gap-4 rounded-3xl p-8">
         <h2 className="text-xl font-semibold">Timezone</h2>
         <div className="flex flex-col gap-3 sm:flex-row">
           <select
@@ -71,7 +71,7 @@ export function AvailabilityForm({
         </div>
       </Card>
 
-      <Card className="gap-2 rounded-3xl p-8 shadow-sm">
+      <Card className="shadow-glass gap-2 rounded-3xl p-8">
         <h2 className="mb-2 text-xl font-semibold">Weekly hours</h2>
         {DISPLAY_ORDER.map((dow) => {
           const day = days.find((d) => d.dayOfWeek === dow)!;

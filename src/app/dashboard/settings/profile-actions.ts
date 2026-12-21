@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +9,19 @@ import { prisma } from "@/lib/prisma";
 type Result = { ok: true } | { ok: false; error: string };
 
 const nameSchema = z.string().trim().min(2, "Enter your full name").max(60, "Name is too long");
+
+const passwordSchema = z
+  .object({
+    current: z.string().optional(),
+    next: z
+      .string()
+      .min(8, "Use at least 8 characters")
+      .max(72, "Use at most 72 characters")
+      .regex(/[A-Za-z]/, "Include at least one letter")
+      .regex(/\d/, "Include at least one number"),
+    confirm: z.string(),
+  })
+  .refine((d) => d.next === d.confirm, { message: "Passwords don't match", path: ["confirm"] });
 
 export async function updateName(input: string): Promise<Result> {
   const session = await auth();
@@ -43,11 +57,30 @@ export async function uploadAvatar(
   return { ok: true, image };
 }
 
-export async function removeAvatar(): Promise<Result> {
+export async function changePassword(input: unknown): Promise<Result> {
   const session = await auth();
   if (!session) return { ok: false, error: "Not signed in" };
 
-  await prisma.user.update({ where: { id: session.user.id }, data: { avatar: null, image: null } });
-  revalidatePath("/dashboard", "layout");
+  const parsed = passwordSchema.safeParse(input);
+  if (!parsed.success)
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid password" };
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { passwordHash: true },
+  });
+
+  // Accounts that already have a password must prove they know it
+  if (user?.passwordHash) {
+    const valid = parsed.data.current
+      ? await bcrypt.compare(parsed.data.current, user.passwordHash)
+      : false;
+    if (!valid) return { ok: false, error: "Current password is wrong" };
+  }
+
+  await prisma.user.update({
+    where: { id: session.user.id },
+    data: { passwordHash: await bcrypt.hash(parsed.data.next, 12) },
+  });
   return { ok: true };
 }

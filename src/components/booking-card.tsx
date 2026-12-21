@@ -38,7 +38,7 @@ export function BookingCard({ b }: { b: BookingCardData }) {
   return (
     <Card
       className={cn(
-        "flex-col gap-6 rounded-3xl p-8 shadow-sm md:flex-row md:items-start md:justify-between",
+        "shadow-glass flex-col gap-6 rounded-3xl p-8 md:flex-row md:items-start md:justify-between",
         b.state !== "upcoming" && "opacity-70",
       )}
     >
