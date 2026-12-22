@@ -5,6 +5,8 @@ import { formatInTimeZone } from "date-fns-tz";
 import { Plus } from "lucide-react";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { toneAt } from "@/lib/card-tones";
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CopyLink } from "@/components/copy-link";
@@ -15,12 +17,24 @@ function greeting(hour: number) {
   return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-function Stat({ label, value, hint }: { label: string; value: string | number; hint: string }) {
+function Stat({
+  label,
+  value,
+  hint,
+  tone,
+}: {
+  label: string;
+  value: string | number;
+  hint: string;
+  tone: number;
+}) {
+  const t = toneAt(tone);
+
   return (
-    <Card className="shadow-glass gap-1 rounded-3xl p-6">
-      <p className="text-muted-foreground text-base font-medium">{label}</p>
-      <p className="text-3xl font-semibold tracking-tight">{value}</p>
-      <p className="text-muted-foreground truncate text-base">{hint}</p>
+    <Card className={cn("shadow-glass gap-1 rounded-3xl border-t-4 p-6", t.card, t.top)}>
+      <p className="text-muted-foreground font-medium">{label}</p>
+      <p className={cn("text-3xl font-semibold tracking-tight", t.text)}>{value}</p>
+      <p className="text-muted-foreground truncate">{hint}</p>
     </Card>
   );
 }
@@ -28,10 +42,12 @@ function Stat({ label, value, hint }: { label: string; value: string | number; h
 async function DashboardContent() {
   const session = await auth();
   if (!session) redirect("/login");
+
   const userId = session.user.id;
 
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
   const upcoming = {
     hostId: userId,
     status: "CONFIRMED" as const,
@@ -87,12 +103,13 @@ async function DashboardContent() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Stat label="Upcoming" value={upcomingCount} hint="Confirmed meetings" />
-        <Stat label="This week" value={weekCount} hint="Next 7 days" />
+        <Stat label="Upcoming" value={upcomingCount} hint="Confirmed meetings" tone={0} />
+        <Stat label="This week" value={weekCount} hint="Next 7 days" tone={1} />
         <Stat
           label="Next meeting"
           value={next ? formatInTimeZone(next.startTime, tz, "EEE, h:mmaaa") : "None"}
           hint={next ? `with ${next.guestName}` : "Share your link to get booked"}
+          tone={2}
         />
       </div>
 
@@ -101,6 +118,7 @@ async function DashboardContent() {
           <span className="text-muted-foreground shrink-0 text-base font-medium">Booking link</span>
           <CopyLink path={`/${username}`} label={`${host}/${username}`} />
         </div>
+
         <Link
           href={`/${username}`}
           target="_blank"
@@ -120,9 +138,10 @@ async function DashboardContent() {
               <Plus /> New event
             </Link>
           </div>
+
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {eventTypes.map((et) => (
-              <EventTypeCard key={et.id} eventType={et} username={username} />
+            {eventTypes.map((et, i) => (
+              <EventTypeCard key={et.id} eventType={et} username={username} tone={i + 3} />
             ))}
           </div>
         </section>

@@ -1,103 +1,49 @@
 export function EmptyScene({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 360 230" fill="none" className={className} aria-hidden>
-      <ellipse cx="180" cy="120" rx="150" ry="100" fill="#EAF2FF" />
-      <circle cx="40" cy="48" r="6" fill="#FFD9A8" />
-      <circle cx="326" cy="36" r="4" fill="#C9F0E0" />
-      <circle cx="338" cy="172" r="5" fill="#E3D9FF" />
+    <svg
+      viewBox="0 0 360 230"
+      fill="none"
+      stroke="#0b3558"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      {/* sparkles */}
+      <path d="M52 52v14M45 59h14" stroke="#006bff" />
+      <path d="M312 40v12M306 46h12" stroke="#8f6dfd" />
+      <path d="M180 30v10M175 35h10" stroke="#0ed2da" />
+      <circle cx="326" cy="96" r="4" stroke="#0ed2da" />
+      <circle cx="30" cy="110" r="4" stroke="#8f6dfd" />
 
-      {/* person on the left */}
-      <path d="M14 230c0-34 22-52 48-52s48 18 48 52z" fill="#006BFF" />
-      <rect x="55" y="164" width="14" height="18" rx="6" fill="#F3C7A3" />
-      <circle cx="62" cy="146" r="22" fill="#F3C7A3" />
-      <path d="M39 144c-2-20 11-31 25-31 15 0 24 11 22 31-7-9-20-13-47 0z" fill="#0B3558" />
+      {/* left person, on the phone */}
+      <path d="M65 104C63 80 78 72 90 72c14 0 24 10 22 30" />
+      <circle cx="88" cy="108" r="24" />
+      <circle cx="80" cy="106" r="1.8" fill="#0b3558" stroke="none" />
+      <circle cx="96" cy="106" r="1.8" fill="#0b3558" stroke="none" />
+      <path d="M80 116q8 7 16 0" />
+      <path d="M80 131v25M96 131v25" />
+      <path d="M40 230C40 182 62 156 88 156C114 156 136 182 136 230" />
+      <rect x="120" y="92" width="14" height="30" rx="4" fill="#fff" stroke="#006bff" />
+      <path d="M127 122C134 138 130 150 118 162" />
 
-      {/* person on the right */}
-      <path d="M250 230c0-34 22-52 48-52s48 18 48 52z" fill="#8F6DFD" />
-      <circle cx="298" cy="142" r="27" fill="#2B1B14" />
-      <rect x="291" y="164" width="14" height="18" rx="6" fill="#D9A27E" />
-      <circle cx="298" cy="146" r="21" fill="#D9A27E" />
-      <path d="M277 142c2-17 14-22 22-22 12 0 20 8 21 22-9-7-24-9-43 0z" fill="#2B1B14" />
+      {/* right person, on the phone */}
+      <path d="M295 104C297 80 282 72 270 72c-14 0-24 10-22 30" />
+      <circle cx="272" cy="108" r="24" />
+      <circle cx="264" cy="106" r="1.8" fill="#0b3558" stroke="none" />
+      <circle cx="280" cy="106" r="1.8" fill="#0b3558" stroke="none" />
+      <path d="M264 116q8 7 16 0" />
+      <path d="M264 131v25M280 131v25" />
+      <path d="M224 230C224 182 246 156 272 156C298 156 320 182 320 230" />
+      <rect x="226" y="92" width="14" height="30" rx="4" fill="#fff" stroke="#006bff" />
+      <path d="M233 122C226 138 230 150 242 162" />
 
-      {/* booking card */}
-      <rect
-        x="112"
-        y="30"
-        width="136"
-        height="168"
-        rx="20"
-        fill="#fff"
-        stroke="#DCE8FB"
-        strokeWidth="2"
-      />
-      <circle cx="134" cy="56" r="10" fill="#EAF2FF" />
-      <rect x="152" y="49" width="60" height="7" rx="3.5" fill="#0B3558" opacity=".8" />
-      <rect x="152" y="61" width="38" height="6" rx="3" fill="#CFE0FA" />
-      <rect
-        x="128"
-        y="88"
-        width="104"
-        height="26"
-        rx="13"
-        fill="#fff"
-        stroke="#006BFF"
-        strokeWidth="1.5"
-      />
-      <rect x="128" y="122" width="104" height="26" rx="13" fill="#006BFF" />
-      <rect
-        x="128"
-        y="156"
-        width="104"
-        height="26"
-        rx="13"
-        fill="#fff"
-        stroke="#006BFF"
-        strokeWidth="1.5"
-      />
-      <g fontFamily="inherit" fontSize="12" fontWeight="600" textAnchor="middle">
-        <text x="180" y="105" fill="#006BFF">
-          10:00am
-        </text>
-        <text x="180" y="139" fill="#fff">
-          11:00am
-        </text>
-        <text x="180" y="173" fill="#006BFF">
-          1:00pm
-        </text>
-      </g>
-      <circle cx="244" cy="135" r="13" fill="#22C55E" stroke="#fff" strokeWidth="3" />
-      <path
-        d="M238 135l4 4 8-9"
-        stroke="#fff"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-// A simplified, Google Calendar-style icon
-export function GoogleCalendarIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <rect x="6" y="6" width="36" height="36" rx="4" fill="#fff" />
-      <path d="M10 6h24v8H14v20H6V10a4 4 0 0 1 4-4z" fill="#4285F4" />
-      <path d="M34 6l8 8h-8z" fill="#1967D2" />
-      <path d="M34 14h8v20h-8z" fill="#FBBC04" />
-      <path d="M34 34h8v4a4 4 0 0 1-4 4h-4z" fill="#EA4335" />
-      <path d="M6 34h28v8H10a4 4 0 0 1-4-4z" fill="#34A853" />
-      <text
-        x="24"
-        y="29.5"
-        textAnchor="middle"
-        fontSize="14"
-        fontWeight="700"
-        fill="#4285F4"
-        fontFamily="Arial, sans-serif"
-      >
-        31
-      </text>
+      {/* booking confirmed between them */}
+      <path d="M138 108h10M212 108h10" stroke="#006bff" strokeDasharray="2 6" />
+      <rect x="152" y="84" width="56" height="52" rx="10" fill="#fff" />
+      <path d="M152 102h56M168 78v12M192 78v12" />
+      <path d="M168 120l8 8 16-17" stroke="#006bff" strokeWidth="4" />
     </svg>
   );
 }

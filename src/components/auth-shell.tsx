@@ -15,14 +15,17 @@ export function AuthShell({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-12">
       <Logo className="mb-8 h-10" />
+
       <Card className="shadow-glass w-full max-w-md gap-6 rounded-3xl p-8 md:p-10">
         <div className="text-center">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
           <p className="text-muted-foreground mt-1.5">{subtitle}</p>
         </div>
+
         {children}
       </Card>
-      <p className="text-muted-foreground mt-6">{footer}</p>
+
+      <p className="glass text-muted-foreground mt-6 rounded-full px-5 py-2">{footer}</p>
     </div>
   );
 }

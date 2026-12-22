@@ -7,9 +7,11 @@ import { getBookingPageData } from "@/lib/booking-data";
 async function Loader({ params }: { params: Promise<{ username: string; slug: string }> }) {
   const { username, slug } = await params;
   const data = await getBookingPageData(username, slug);
+
   if (!data) notFound();
 
   const { host, eventType, slots } = data;
+
   return (
     <BookingPicker
       username={username}
@@ -34,7 +36,8 @@ export default function BookingPage({
       <Suspense fallback={<div className="h-[34rem]" />}>
         <Loader params={params} />
       </Suspense>
-      <Link href="/" className="text-muted-foreground mt-8">
+
+      <Link href="/" className="text-muted-foreground glass mt-8 rounded-full px-5 py-2">
         Powered by <span className="text-primary font-semibold">SlotSync</span>
       </Link>
     </div>
