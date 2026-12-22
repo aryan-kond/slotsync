@@ -5,13 +5,16 @@ import { cn } from "@/lib/utils";
 export function Logo({
   variant = "full",
   className,
+  href = "/",
 }: {
   variant?: "full" | "icon";
   className?: string;
+  href?: string;
 }) {
   const full = variant === "full";
+
   return (
-    <Link href="/" aria-label="SlotSync home" className="inline-flex shrink-0">
+    <Link href={href} aria-label="SlotSync home" className="inline-flex shrink-0">
       <Image
         src={full ? "/logo.svg" : "/logo-icon.svg"}
         alt="SlotSync"
