@@ -37,10 +37,8 @@ export function BookingCard({ b }: { b: BookingCardData }) {
   return (
     <Card
       className={cn(
-        "shadow-glass flex-col gap-6 rounded-3xl border-l-8 p-8 md:flex-row md:items-start md:justify-between",
-        b.state === "upcoming" && "border-l-blue-500 bg-blue-100/60",
-        b.state === "cancelled" && "border-l-red-400 bg-red-100/50",
-        b.state === "done" && "border-l-slate-300 bg-slate-100/60",
+        "flex-col gap-6 px-8 pt-12 pb-8 md:flex-row md:items-start md:justify-between",
+        b.state !== "upcoming" && "opacity-70",
       )}
     >
       <div className="space-y-1">
@@ -53,6 +51,12 @@ export function BookingCard({ b }: { b: BookingCardData }) {
           >
             {b.hostDate}
           </p>
+
+          {b.state === "cancelled" && <span className="font-medium text-red-600">Cancelled</span>}
+
+          {b.state === "done" && (
+            <span className="text-muted-foreground font-medium">Completed</span>
+          )}
         </div>
 
         <p className="text-primary font-semibold">{b.hostTime}</p>

@@ -34,7 +34,7 @@ export function UsernameForm({ initial, host }: { initial: string; host: string 
   }
 
   return (
-    <Card className="gap-0 rounded-3xl bg-white/70 p-8 md:p-10">
+    <Card className="gap-0 rounded-3xl bg-white p-8 md:p-10">
       <h2 className="pb-6 text-xl font-semibold">Booking link</h2>
       <div className="border-foreground/10 border-t">
         <SettingsRow

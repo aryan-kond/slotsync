@@ -5,8 +5,6 @@ import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
-import { toneAt } from "@/lib/card-tones";
-import { cn } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 
 async function Profile({ params }: { params: Promise<{ username: string }> }) {
@@ -53,15 +51,9 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
           <p className="text-muted-foreground text-center">No event types available yet.</p>
         )}
 
-        {host.eventTypes.map((et, i) => (
+        {host.eventTypes.map((et) => (
           <Link key={et.id} href={`/${username}/${et.slug}`}>
-            <Card
-              className={cn(
-                "card-lift shadow-glass gap-2 rounded-3xl border-l-8 p-8",
-                toneAt(i).card,
-                toneAt(i).left,
-              )}
-            >
+            <Card className="card-hover gap-2 px-8 pt-12 pb-8">
               <h2 className="text-xl font-semibold">{et.title}</h2>
 
               <p className="text-muted-foreground flex items-center gap-2">

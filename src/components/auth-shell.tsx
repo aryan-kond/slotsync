@@ -16,7 +16,7 @@ export function AuthShell({
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-12">
       <Logo className="mb-8 h-10" />
 
-      <Card className="shadow-glass w-full max-w-md gap-6 rounded-3xl p-8 md:p-10">
+      <Card className="w-full max-w-md gap-6 rounded-3xl p-8 shadow-sm md:p-10">
         <div className="text-center">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
           <p className="text-muted-foreground mt-1.5">{subtitle}</p>
@@ -25,7 +25,9 @@ export function AuthShell({
         {children}
       </Card>
 
-      <p className="glass text-muted-foreground mt-6 rounded-full px-5 py-2">{footer}</p>
+      <p className="text-muted-foreground mt-6 rounded-full bg-white px-5 py-2 shadow-sm">
+        {footer}
+      </p>
     </div>
   );
 }

@@ -99,7 +99,7 @@ export function ProfileForm({
   }
 
   return (
-    <Card className="gap-0 rounded-3xl bg-white/70 p-8 md:p-10">
+    <Card className="gap-0 rounded-3xl bg-white p-8 md:p-10">
       {/* Photo */}
       <div className="flex flex-col items-center gap-3 pb-8">
         <input

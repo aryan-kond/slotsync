@@ -8,12 +8,10 @@ import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { CopyLink } from "@/components/copy-link";
 import { deleteEventType, toggleEventType } from "@/app/dashboard/event-types/actions";
-import { toneAt } from "@/lib/card-tones";
 import { cn } from "@/lib/utils";
 
 type Props = {
   username: string;
-  tone: number;
   eventType: {
     id: string;
     title: string;
@@ -24,12 +22,12 @@ type Props = {
   };
 };
 
-export function EventTypeCard({ username, tone, eventType }: Props) {
+export function EventTypeCard({ username, eventType }: Props) {
   const [active, setActive] = useState(eventType.active);
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
   const path = `/${username}/${eventType.slug}`;
-  const t = toneAt(tone);
+  const compact = "min-w-0 flex-1 px-3";
 
   function onToggle(value: boolean) {
     setActive(value);
@@ -40,14 +38,7 @@ export function EventTypeCard({ username, tone, eventType }: Props) {
   }
 
   return (
-    <Card
-      className={cn(
-        "card-lift shadow-glass gap-5 rounded-3xl border-t-4 p-6",
-        t.card,
-        t.top,
-        !active && "opacity-60",
-      )}
-    >
+    <Card className={cn("gap-5 px-6 pt-10 pb-6", !active && "opacity-60")}>
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-lg leading-snug font-semibold">{eventType.title}</h3>
         <Switch
@@ -59,7 +50,7 @@ export function EventTypeCard({ username, tone, eventType }: Props) {
       </div>
 
       <p className="text-muted-foreground flex items-center gap-2">
-        <Clock className={cn("size-4", t.text)} />
+        <Clock className="text-primary size-4" />
         {eventType.duration} min
         {eventType.bufferMinutes > 0 && ` · ${eventType.bufferMinutes} min buffer`}
       </p>
@@ -72,7 +63,7 @@ export function EventTypeCard({ username, tone, eventType }: Props) {
           <div className="flex gap-3">
             <Button
               variant="destructive"
-              className="min-w-0 flex-1"
+              className={compact}
               disabled={pending}
               onClick={() =>
                 startTransition(async () => void (await deleteEventType(eventType.id)))
@@ -80,11 +71,7 @@ export function EventTypeCard({ username, tone, eventType }: Props) {
             >
               Delete
             </Button>
-            <Button
-              variant="outline"
-              className="min-w-0 flex-1"
-              onClick={() => setConfirming(false)}
-            >
+            <Button variant="outline" className={compact} onClick={() => setConfirming(false)}>
               Keep
             </Button>
           </div>
@@ -94,17 +81,17 @@ export function EventTypeCard({ username, tone, eventType }: Props) {
           <Link
             href={path}
             target="_blank"
-            className={buttonVariants({ variant: "outline", className: "min-w-0 flex-1" })}
+            className={buttonVariants({ variant: "outline", className: compact })}
           >
             View
           </Link>
           <Link
             href={`/dashboard/event-types/${eventType.id}`}
-            className={buttonVariants({ variant: "outline", className: "min-w-0 flex-1" })}
+            className={buttonVariants({ variant: "outline", className: compact })}
           >
             Edit
           </Link>
-          <Button variant="danger" className="min-w-0 flex-1" onClick={() => setConfirming(true)}>
+          <Button variant="danger" className={compact} onClick={() => setConfirming(true)}>
             Delete
           </Button>
         </div>

@@ -32,7 +32,7 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
   });
 
   return (
-    <Card className="shadow-glass w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center">
+    <Card className="w-full max-w-lg items-center gap-6 rounded-3xl p-10 text-center shadow-sm">
       <div className="bg-primary/10 text-primary grid size-16 place-items-center rounded-full">
         <Check className="size-8" />
       </div>
@@ -91,7 +91,10 @@ export default function BookingConfirmationPage({ params }: { params: Promise<{ 
         <Details params={params} />
       </Suspense>
 
-      <Link href="/" className="text-muted-foreground glass mt-8 rounded-full px-5 py-2">
+      <Link
+        href="/"
+        className="text-muted-foreground mt-8 rounded-full bg-white px-5 py-2 shadow-sm"
+      >
         Powered by <span className="text-primary font-semibold">SlotSync</span>
       </Link>
     </div>

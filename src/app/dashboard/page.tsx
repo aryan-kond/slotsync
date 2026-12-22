@@ -5,8 +5,6 @@ import { formatInTimeZone } from "date-fns-tz";
 import { Plus } from "lucide-react";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { toneAt } from "@/lib/card-tones";
-import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CopyLink } from "@/components/copy-link";
@@ -17,23 +15,11 @@ function greeting(hour: number) {
   return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-function Stat({
-  label,
-  value,
-  hint,
-  tone,
-}: {
-  label: string;
-  value: string | number;
-  hint: string;
-  tone: number;
-}) {
-  const t = toneAt(tone);
-
+function Stat({ label, value, hint }: { label: string; value: string | number; hint: string }) {
   return (
-    <Card className={cn("shadow-glass gap-1 rounded-3xl border-t-4 p-6", t.card, t.top)}>
+    <Card className="gap-1 px-6 pt-10 pb-6">
       <p className="text-muted-foreground font-medium">{label}</p>
-      <p className={cn("text-3xl font-semibold tracking-tight", t.text)}>{value}</p>
+      <p className="text-3xl font-semibold tracking-tight">{value}</p>
       <p className="text-muted-foreground truncate">{hint}</p>
     </Card>
   );
@@ -103,17 +89,16 @@ async function DashboardContent() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Stat label="Upcoming" value={upcomingCount} hint="Confirmed meetings" tone={0} />
-        <Stat label="This week" value={weekCount} hint="Next 7 days" tone={1} />
+        <Stat label="Upcoming" value={upcomingCount} hint="Confirmed meetings" />
+        <Stat label="This week" value={weekCount} hint="Next 7 days" />
         <Stat
           label="Next meeting"
           value={next ? formatInTimeZone(next.startTime, tz, "EEE, h:mmaaa") : "None"}
           hint={next ? `with ${next.guestName}` : "Share your link to get booked"}
-          tone={2}
         />
       </div>
 
-      <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-full py-2 pr-2 pl-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-full bg-white py-2 pr-2 pl-6 shadow-sm">
         <div className="flex min-w-0 items-center gap-4">
           <span className="text-muted-foreground shrink-0 text-base font-medium">Booking link</span>
           <CopyLink path={`/${username}`} label={`${host}/${username}`} />
@@ -140,8 +125,8 @@ async function DashboardContent() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {eventTypes.map((et, i) => (
-              <EventTypeCard key={et.id} eventType={et} username={username} tone={i + 3} />
+            {eventTypes.map((et) => (
+              <EventTypeCard key={et.id} eventType={et} username={username} />
             ))}
           </div>
         </section>
