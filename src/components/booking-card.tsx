@@ -90,11 +90,7 @@ export function BookingCard({ b }: { b: BookingCardData }) {
               >
                 Email guest
               </a>
-              <Button
-                variant="ghost"
-                className="text-destructive"
-                onClick={() => setConfirming(true)}
-              >
+              <Button variant="danger" onClick={() => setConfirming(true)}>
                 Cancel
               </Button>
             </div>

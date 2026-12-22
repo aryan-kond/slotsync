@@ -271,8 +271,8 @@ export function BookingPicker({
               ) : (
                 <Button
                   key={iso}
-                  variant="outline"
-                  className="border-primary text-primary w-full font-semibold"
+                  variant="slot"
+                  className="w-full"
                   onClick={() => setSelectedSlot(iso)}
                 >
                   {label}
