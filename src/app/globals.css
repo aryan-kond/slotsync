@@ -131,23 +131,11 @@
   }
 }
 
-@utility card-lift {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 14px 34px -14px rgb(0 107 255 / 0.28),
-      0 4px 10px -4px rgb(11 53 88 / 0.08);
-  }
-}
-
 @layer base {
   html {
     min-height: 100%;
   }
+
   body {
     min-height: 100vh;
     background:
@@ -156,6 +144,7 @@
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
+
   body::before {
     content: "";
     position: fixed;
@@ -169,133 +158,189 @@
   }
 }
 
-/* Curtain-fill buttons: variants set --bg, --ink, --edge, --fill, --on */
+@utility card-hover {
+  transition: box-shadow 0.25s ease;
+  &:hover {
+    box-shadow: 0 14px 34px -12px rgb(11 53 88 / 0.22);
+  }
+}
+
 @layer components {
+  /* ---------- Buttons ---------- */
   .btn {
-    --fill: #006bff;
-    --on: #fff;
-    --o: 0;
-    --dur: 550ms;
-    --t: var(--dur) cubic-bezier(0.65, 0.05, 0.25, 1);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    background: var(--bg, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    min-width: 10.5rem;
+    padding: 0 2rem;
+    border: none;
+    border-radius: 6em;
+    background-color: #fff;
     color: var(--ink, #0b0b0b);
-    border: 2px solid var(--edge, var(--ink, #0b0b0b));
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      color calc(var(--dur) * 0.4) ease calc(var(--dur) * 0.3),
-      border-color calc(var(--dur) * 0.4) ease calc(var(--dur) * 0.3),
-      transform 0.15s ease;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 4px 12px rgb(0 0 0 / 0.1);
+    transition: all 0.2s;
   }
-  .btn:is(:hover, :focus-visible):not(:disabled) {
-    --o: 1;
-    color: var(--on);
-    border-color: var(--edge-on, var(--fill));
+  .btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.2);
   }
-  .btn::before {
+  .btn:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 10px rgb(0 0 0 / 0.2);
+  }
+  .btn::after {
     content: "";
+    display: inline-block;
+    height: 100%;
+    width: 100%;
+    border-radius: 100px;
     position: absolute;
-    inset: 0 0 auto 0;
+    top: 0;
+    left: 0;
     z-index: -1;
-    block-size: calc(100% + 10px);
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 22px) 0 0 / 100%
-        calc(100% - 10px) no-repeat,
-      linear-gradient(var(--fill), var(--fill)) 0 0 / 100% calc(100% - 10px) no-repeat,
-      radial-gradient(circle at 50% 0, var(--fill) 0 10px, transparent 10.5px) 0 100% / 20px 10px
-        repeat-x;
-    transform: translateY(calc((1 - var(--o)) * -100%));
-    transition: transform var(--t);
+    background-color: #fff;
+    transition: all 0.4s;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .btn,
-    .btn::before {
-      transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
-    }
+  .btn:hover:not(:disabled)::after {
+    transform: scaleX(1.4) scaleY(1.6);
+    opacity: 0;
   }
-}
-
-@theme inline {
-  --shadow-glass: 0 8px 32px rgb(31 38 135 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-
-/* Every shadcn Card becomes frosted glass */
-:root {
-  --card: rgb(255 255 255 / 0.6);
-}
-
-@layer components {
-  [data-slot="card"] {
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    border-color: rgb(255 255 255 / 0.75);
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
-}
+  .btn:focus-visible {
+    outline: 3px solid rgb(0 107 255 / 0.45);
+    outline-offset: 3px;
+  }
 
-/* For non-Card surfaces (navbar pill, link bar, template tiles) */
-@utility glass {
-  background-color: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.75);
-  box-shadow:
-    0 8px 32px rgb(31 38 135 / 0.1),
-    inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-
-@layer components {
-  .nav-link {
+  /* ---------- Logout ---------- */
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
     position: relative;
     overflow: hidden;
-    text-decoration: none;
+    transition-duration: 0.3s;
+    box-shadow: 2px 2px 10px rgb(0 0 0 / 0.2);
+    background-color: rgb(255, 65, 65);
   }
-
-  .nav-link::before,
-  .nav-link::after {
-    content: "";
+  .logout-btn .sign {
+    width: 100%;
+    transition-duration: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .logout-btn .sign svg {
+    width: 17px;
+    height: 17px;
+  }
+  .logout-btn .label {
     position: absolute;
-    bottom: 0;
     right: 0;
     width: 0;
-    height: 0;
-    border: 0 solid transparent;
-    border-radius: inherit;
+    opacity: 0;
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 600;
+    white-space: nowrap;
+    transition-duration: 0.3s;
+  }
+  .logout-btn:hover {
+    width: 125px;
+    border-radius: 40px;
+  }
+  .logout-btn:hover .sign {
+    width: 30%;
+    padding-left: 20px;
+  }
+  .logout-btn:hover .label {
+    opacity: 1;
+    width: 70%;
+    padding-right: 10px;
+  }
+  .logout-btn:active {
+    transform: translate(2px, 2px);
+  }
+
+  /* ---------- Nav: active group indicator ---------- */
+  .nv-group {
+    position: relative;
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nv-group::-webkit-scrollbar {
+    display: none;
+  }
+  .nv-group__indicator {
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    height: calc(100% - 0.7rem);
+    width: var(--gw, 0px);
+    border-radius: 999px;
+    background: color-mix(in srgb, #006bff 16%, transparent);
+    transform: translateX(var(--gx, 0px));
+    opacity: 0;
     pointer-events: none;
-  }
-
-  .nav-link::before {
-    border-bottom-width: 2px;
-    border-left-width: 2px;
-  }
-
-  .nav-link::after {
-    border-top-width: 2px;
-    border-right-width: 2px;
-  }
-
-  .nav-link:hover::before,
-  .nav-link:hover::after,
-  .nav-link[data-active="true"]::before,
-  .nav-link[data-active="true"]::after {
-    border-color: #000;
-    width: 100%;
-    height: 100%;
     transition:
-      border-color 0s,
-      width 0.3s,
-      height 0.3s;
+      transform 550ms cubic-bezier(0.65, 0.05, 0.25, 1),
+      width 550ms cubic-bezier(0.65, 0.05, 0.25, 1),
+      opacity 220ms;
   }
-
-  .nav-link:hover::before {
-    transition-delay: 0s, 0s, 0.3s;
+  .nv-group__item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #5b7186;
+    white-space: nowrap;
+    transition: color 300ms;
   }
-
-  .nav-link:hover::after {
-    transition-delay: 0s, 0.3s, 0s;
+  .nv-group__item:hover,
+  .nv-group__item[data-active="true"] {
+    color: #0b3558;
+  }
+  .nv-group__item:focus-visible {
+    outline: 2px solid #006bff;
+    outline-offset: 2px;
+  }
+  @media (min-width: 768px) {
+    .nv-group__item {
+      padding: 0.5rem 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nv-group__indicator,
+    .btn,
+    .btn::after {
+      transition-duration: 0.01ms !important;
+    }
   }
 }

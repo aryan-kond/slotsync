@@ -261,7 +261,7 @@ export function BookingPicker({
                   </div>
                   {error && <p className="text-destructive mt-4">{error}</p>}
                   <Button
-                    className="min-w-0 flex-1"
+                    className="min-w-0 flex-1 px-3"
                     disabled={pending}
                     onClick={() => confirm(iso)}
                   >
