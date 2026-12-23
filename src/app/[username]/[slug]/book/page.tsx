@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import { notFound, redirect } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
 import { BookingForm } from "@/components/booking-form";
@@ -51,7 +52,7 @@ export default function BookPage({
 }) {
   return (
     <div className="bg-muted/30 flex min-h-screen flex-col items-center px-6 py-12">
-      <Suspense fallback={<div className="h-[30rem]" />}>
+      <Suspense fallback={<PageLoader />}>
         <Loader params={params} searchParams={searchParams} />
       </Suspense>
     </div>

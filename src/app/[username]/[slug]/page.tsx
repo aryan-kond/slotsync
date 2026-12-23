@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingPicker } from "@/components/booking-picker";
@@ -33,7 +34,7 @@ export default function BookingPage({
 }) {
   return (
     <div className="bg-muted/30 flex min-h-screen flex-col items-center px-6 py-12">
-      <Suspense fallback={<div className="h-[34rem]" />}>
+      <Suspense fallback={<PageLoader />}>
         <Loader params={params} />
       </Suspense>
 

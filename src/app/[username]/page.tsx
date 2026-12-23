@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -72,7 +73,7 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
 export default function ProfilePage({ params }: { params: Promise<{ username: string }> }) {
   return (
     <div className="bg-muted/30 flex min-h-screen flex-col items-center px-6 py-16">
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<PageLoader />}>
         <Profile params={params} />
       </Suspense>
     </div>

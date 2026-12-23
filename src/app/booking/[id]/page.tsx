@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
@@ -87,7 +88,7 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
 export default function BookingConfirmationPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="bg-muted/30 flex min-h-screen flex-col items-center justify-center px-6 py-12">
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<PageLoader />}>
         <Details params={params} />
       </Suspense>
 

@@ -63,13 +63,6 @@ export default function Home() {
           ))}
         </section>
       </main>
-
-      <footer className="px-6 pb-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-full bg-white px-8 py-4 shadow-sm">
-          <Logo />
-          <p className="text-muted-foreground">Scheduling without the back-and-forth.</p>
-        </div>
-      </footer>
     </div>
   );
 }

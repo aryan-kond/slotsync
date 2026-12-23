@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -38,7 +39,7 @@ export default function NewEventTypePage({ searchParams }: { searchParams: Searc
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-3xl font-semibold tracking-tight">New event</h1>
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<PageLoader />}>
         <NewLoader searchParams={searchParams} />
       </Suspense>
     </div>

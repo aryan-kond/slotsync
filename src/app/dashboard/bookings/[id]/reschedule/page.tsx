@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
@@ -48,7 +49,7 @@ export default function ReschedulePage({ params }: { params: Promise<{ id: strin
         </Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">Reschedule</h1>
       </div>
-      <Suspense fallback={<div className="h-[34rem]" />}>
+      <Suspense fallback={<PageLoader />}>
         <Loader params={params} />
       </Suspense>
     </div>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -38,7 +39,7 @@ export default function AvailabilityPage() {
           Set when people can book you. Guests only see times inside these hours.
         </p>
       </div>
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<PageLoader />}>
         <AvailabilityLoader />
       </Suspense>
     </div>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageLoader } from "@/components/page-loader";
 import { redirect } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
 import { auth } from "@/auth";
@@ -77,7 +78,7 @@ export default function BookingsPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-semibold tracking-tight">Bookings</h1>
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<PageLoader />}>
         <BookingsLoader />
       </Suspense>
     </div>
