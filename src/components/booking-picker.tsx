@@ -136,7 +136,7 @@ export function BookingPicker({
       {/* Host + event info */}
       <div className="space-y-4 border-b p-8 md:border-r md:border-b-0">
         <Avatar className="size-14">
-          <AvatarImage src={hostImage ?? undefined} alt={hostName} />
+          <AvatarImage referrerPolicy="no-referrer" src={hostImage ?? undefined} alt={hostName} />
           <AvatarFallback>{hostName[0]?.toUpperCase()}</AvatarFallback>
         </Avatar>
         <p className="text-muted-foreground text-base">{hostName}</p>

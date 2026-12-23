@@ -4,23 +4,30 @@ import { useRef, useState, useTransition } from "react";
 import { Camera, LoaderCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
-import { Field, inputClass } from "@/components/ui/field";
+import { Field, inputClass, prefixInputClass, prefixWrapperClass } from "@/components/ui/field";
 import { PasswordInput } from "@/components/password-input";
 import { FormActions, SettingsRow } from "@/components/settings-row";
 import { changePassword, updateName, uploadAvatar } from "@/app/dashboard/settings/profile-actions";
+import { updateUsername } from "@/app/dashboard/settings/actions";
 import { resizeToSquareJpeg } from "@/lib/image";
 import { cn } from "@/lib/utils";
+
+type Editing = "name" | "password" | "username" | null;
 
 export function ProfileForm({
   initialName,
   email,
   initialImage,
   hasPassword,
+  initialUsername,
+  host,
 }: {
   initialName: string;
   email: string;
   initialImage: string | null;
   hasPassword: boolean;
+  initialUsername: string;
+  host: string;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [image, setImage] = useState(initialImage);
@@ -28,17 +35,19 @@ export function ProfileForm({
   const [dragging, setDragging] = useState(false);
   const [photoPending, startPhoto] = useTransition();
 
-  const [editing, setEditing] = useState<"name" | "password" | null>(null);
+  const [editing, setEditing] = useState<Editing>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, startSave] = useTransition();
+
   const [name, setName] = useState(initialName);
-  const [draft, setDraft] = useState(initialName);
-  const [nameError, setNameError] = useState<string | null>(null);
+  const [draftName, setDraftName] = useState(initialName);
+  const [username, setUsername] = useState(initialUsername);
+  const [draftUsername, setDraftUsername] = useState(initialUsername);
   const [hasPwd, setHasPwd] = useState(hasPassword);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [pwdError, setPwdError] = useState<string | null>(null);
   const [pwdNotice, setPwdNotice] = useState(false);
-  const [saving, startSave] = useTransition();
 
   async function handleFile(file: File) {
     if (!file.type.startsWith("image/"))
@@ -63,29 +72,40 @@ export function ProfileForm({
 
   function closeEdit() {
     setEditing(null);
-    setDraft(name);
-    setNameError(null);
-    setPwdError(null);
+    setError(null);
     setCurrent("");
     setNext("");
     setConfirm("");
   }
 
   function saveName() {
-    setNameError(null);
+    setError(null);
     startSave(async () => {
-      const res = await updateName(draft);
+      const res = await updateName(draftName);
       if (res.ok) {
-        setName(draft.trim());
+        setName(draftName.trim());
         closeEdit();
       } else {
-        setNameError(res.error);
+        setError(res.error);
+      }
+    });
+  }
+
+  function saveUsername() {
+    setError(null);
+    startSave(async () => {
+      const res = await updateUsername(draftUsername);
+      if (res.ok) {
+        setUsername(res.username);
+        closeEdit();
+      } else {
+        setError(res.error);
       }
     });
   }
 
   function savePassword() {
-    setPwdError(null);
+    setError(null);
     startSave(async () => {
       const res = await changePassword({ current, next, confirm });
       if (res.ok) {
@@ -93,13 +113,13 @@ export function ProfileForm({
         setPwdNotice(true);
         closeEdit();
       } else {
-        setPwdError(res.error);
+        setError(res.error);
       }
     });
   }
 
   return (
-    <Card className="gap-0 rounded-3xl bg-white p-8 md:p-10">
+    <Card className="gap-0 px-8 pt-12 pb-8 md:px-10 md:pb-10">
       {/* Photo */}
       <div className="flex flex-col items-center gap-3 pb-8">
         <input
@@ -140,7 +160,7 @@ export function ProfileForm({
               dragging ? "ring-primary" : "ring-white",
             )}
           >
-            <AvatarImage src={image ?? undefined} alt={name} />
+            <AvatarImage referrerPolicy="no-referrer" src={image ?? undefined} alt={name} />
             <AvatarFallback className="bg-primary/10 text-primary text-3xl font-semibold">
               {name[0]?.toUpperCase() ?? "U"}
             </AvatarFallback>
@@ -176,17 +196,17 @@ export function ProfileForm({
           value={name || "Add your name"}
           editing={editing === "name"}
           onEdit={() => {
-            setDraft(name);
+            setDraftName(name);
             setEditing("name");
           }}
         >
           <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            value={draftName}
+            onChange={(e) => setDraftName(e.target.value)}
             aria-label="Name"
             className={inputClass}
           />
-          {nameError && <p className="text-destructive mt-2 pl-5">{nameError}</p>}
+          {error && <p className="text-destructive mt-2 pl-5">{error}</p>}
           <FormActions onSave={saveName} onCancel={closeEdit} pending={saving} />
         </SettingsRow>
 
@@ -233,7 +253,7 @@ export function ProfileForm({
                 autoComplete="new-password"
               />
             </Field>
-            <Field label="Confirm password" htmlFor="confirm-password" error={pwdError}>
+            <Field label="Confirm password" htmlFor="confirm-password" error={error}>
               <PasswordInput
                 id="confirm-password"
                 value={confirm}
@@ -243,6 +263,36 @@ export function ProfileForm({
             </Field>
           </div>
           <FormActions onSave={savePassword} onCancel={closeEdit} pending={saving} />
+        </SettingsRow>
+
+        <SettingsRow
+          label="Booking link"
+          value={
+            <span className="font-mono">
+              {host}/{username}
+            </span>
+          }
+          editing={editing === "username"}
+          onEdit={() => {
+            setDraftUsername(username);
+            setEditing("username");
+          }}
+        >
+          <div className={prefixWrapperClass}>
+            <span className="text-muted-foreground">{host}/</span>
+            <input
+              value={draftUsername}
+              onChange={(e) =>
+                setDraftUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
+              }
+              aria-label="Booking link"
+              className={prefixInputClass}
+            />
+          </div>
+          <p className={cn("mt-2 pl-5", error ? "text-destructive" : "text-muted-foreground")}>
+            {error ?? "Changing this breaks links you've already shared."}
+          </p>
+          <FormActions onSave={saveUsername} onCancel={closeEdit} pending={saving} />
         </SettingsRow>
       </div>
     </Card>

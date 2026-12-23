@@ -26,13 +26,9 @@ export function SettingsRow({
         </div>
         {note && <span className="text-muted-foreground shrink-0">{note}</span>}
         {onEdit && !editing && (
-          <button
-            type="button"
-            onClick={onEdit}
-            className="text-primary shrink-0 font-medium underline-offset-4 hover:underline"
-          >
+          <Button type="button" variant="outline" onClick={onEdit}>
             {actionLabel}
-          </button>
+          </Button>
         )}
       </div>
       {editing && <div className="mt-4">{children}</div>}
@@ -50,17 +46,13 @@ export function FormActions({
   pending: boolean;
 }) {
   return (
-    <div className="mt-6 flex items-center gap-6">
+    <div className="mt-6 flex flex-wrap items-center gap-3">
       <Button type="button" onClick={onSave} disabled={pending}>
         {pending ? "Saving..." : "Save"}
       </Button>
-      <button
-        type="button"
-        onClick={onCancel}
-        className="text-muted-foreground hover:text-foreground font-medium transition-colors"
-      >
+      <Button type="button" variant="outline" onClick={onCancel}>
         Cancel
-      </button>
+      </Button>
     </div>
   );
 }

@@ -1,10 +1,9 @@
 import { Suspense } from "react";
-import { PageLoader } from "@/components/page-loader";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { PageLoader } from "@/components/page-loader";
 import { ProfileForm } from "@/components/profile-form";
-import { UsernameForm } from "@/components/username-form";
 
 async function Loader() {
   const session = await auth();
@@ -16,15 +15,14 @@ async function Loader() {
   const host = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/^https?:\/\//, "");
 
   return (
-    <div className="space-y-6">
-      <ProfileForm
-        initialName={user?.name ?? ""}
-        email={user?.email ?? ""}
-        initialImage={user?.image ?? null}
-        hasPassword={!!user?.passwordHash}
-      />
-      <UsernameForm initial={user?.username ?? ""} host={host} />
-    </div>
+    <ProfileForm
+      initialName={user?.name ?? ""}
+      email={user?.email ?? ""}
+      initialImage={user?.image ?? null}
+      hasPassword={!!user?.passwordHash}
+      initialUsername={user?.username ?? ""}
+      host={host}
+    />
   );
 }
 

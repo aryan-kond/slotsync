@@ -38,7 +38,11 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
     <div className="w-full max-w-2xl space-y-8">
       <div className="flex flex-col items-center gap-3 text-center">
         <Avatar className="size-20">
-          <AvatarImage src={host.image ?? undefined} alt={host.name ?? username} />
+          <AvatarImage
+            referrerPolicy="no-referrer"
+            src={host.image ?? undefined}
+            alt={host.name ?? username}
+          />
           <AvatarFallback>{(host.name ?? username)[0]?.toUpperCase()}</AvatarFallback>
         </Avatar>
 
