@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { saveAvailability } from "@/app/dashboard/availability/actions";
 import type { DayInput } from "@/lib/validations/availability";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const DISPLAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first
@@ -47,20 +48,15 @@ export function AvailabilityForm({
       <Card className="gap-4 rounded-3xl p-8 shadow-sm">
         <h2 className="text-xl font-semibold">Timezone</h2>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <select
+          <SelectMenu
             value={timezone}
-            onChange={(e) => {
-              setTimezone(e.target.value);
+            onChange={(v) => {
+              setTimezone(v);
               setMessage(null);
             }}
-            className={`${inputClass} w-full sm:max-w-md`}
-          >
-            {zones.map((z) => (
-              <option key={z} value={z}>
-                {z.replace(/_/g, " ")}
-              </option>
-            ))}
-          </select>
+            options={zones.map((z) => ({ value: z, label: z.replace(/_/g, " ") }))}
+            className="w-full sm:max-w-md"
+          />
           <Button
             type="button"
             variant="outline"

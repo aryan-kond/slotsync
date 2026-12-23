@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 type Props = {
   username: string;
@@ -126,7 +127,7 @@ export function BookingPicker({
   return (
     <Card
       className={cn(
-        "grid w-full gap-0 overflow-hidden rounded-3xl p-0 shadow-sm",
+        "grid w-full gap-0 rounded-3xl p-0 shadow-sm",
         selectedDate
           ? "max-w-6xl md:grid-cols-[18rem_1fr_17rem]"
           : "max-w-4xl md:grid-cols-[18rem_1fr]",
@@ -226,21 +227,16 @@ export function BookingPicker({
           <p className="font-semibold">Time zone</p>
           <div className="flex items-center gap-2">
             <Globe className="text-muted-foreground size-5" />
-            <select
+            <SelectMenu
               value={tz}
-              onChange={(e) => {
-                setTzOverride(e.target.value);
+              onChange={(v) => {
+                setTzOverride(v);
                 setSelectedDate(null);
                 setSelectedSlot(null);
               }}
-              className="bg-background focus-visible:ring-ring/50 h-12 w-full max-w-xs rounded-full border px-5 text-base outline-none focus-visible:ring-[3px]"
-            >
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z.replace(/_/g, " ")}
-                </option>
-              ))}
-            </select>
+              options={zones.map((z) => ({ value: z, label: z.replace(/_/g, " ") }))}
+              className="w-full max-w-xs"
+            />
           </div>
         </div>
       </div>
